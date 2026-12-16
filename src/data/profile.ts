@@ -5,7 +5,7 @@ export const profile = {
     role: 'Prospective Aerospace Engineering Student',
     location: 'Dominican Republic',
     tagline:
-        'I build things across systems programming, web, embedded and desktop tooling, from physics engines in .NET to .',
+        'I build things across systems programming, web, embedded and desktop tooling, from physics engines in .NET to Robots.',
     about: [
         "I'm a Prospective Aerospace Engineering Student and software developer from the Dominican Republic. I like working close to the metal as much as I like building polished interfaces, and I usually end up doing both in the same project.",
         'Lately that means F# and C# for engineering software, Astro and TypeScript for the web, QML for desktop UI, and a fully declarative NixOS setup that I tune way too much.',
