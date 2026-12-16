@@ -1,0 +1,39 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { Project } from '../../lib/projects';
+
+interface Props {
+    project: Project;
+    large?: boolean;
+}
+
+const { project, large = false } = Astro.props;
+const { icon, tone } = project.data;
+
+const tones = {
+    primary: 'bg-primary-container text-on-primary-container',
+    secondary: 'bg-secondary-container text-on-secondary-container',
+    tertiary: 'bg-tertiary-container text-on-tertiary-container',
+};
+---
+
+<div
+    class:list={[
+        'relative grid place-items-center overflow-hidden',
+        // decorative circles, tinted with the cover's own text color
+        'before:absolute before:-top-[30%] before:-right-[12%] before:aspect-square before:w-[70%] before:rounded-full before:bg-current before:opacity-[0.08] before:content-[\'\']',
+        'after:absolute after:-bottom-[22%] after:left-[8%] after:aspect-square after:w-[34%] after:rounded-full after:bg-current after:opacity-[0.08] after:content-[\'\']',
+        large ? 'aspect-[21/9] rounded-2xl' : 'aspect-[16/10] rounded-lg',
+        tones[tone],
+    ]}
+    transition:name={`cover-${project.id}`}
+    aria-hidden="true"
+>
+    <Icon
+        name={`material-symbols:${icon}-rounded`}
+        class:list={[
+            'z-10 size-[28%] transition-transform duration-500 ease-emphasized group-hover/card:-rotate-6 group-hover/card:scale-[1.14]',
+            large ? 'max-w-32 max-h-32' : 'max-w-24 max-h-24',
+        ]}
+    />
+</div>

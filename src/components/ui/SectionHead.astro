@@ -1,0 +1,21 @@
+---
+interface Props {
+    label: string;
+    title: string;
+    as?: 'h1' | 'h2';
+    class?: string;
+}
+
+const { label, title, as: Tag = 'h2', class: className } = Astro.props;
+---
+
+<div class:list={['grid max-w-xl gap-3', className]}>
+    <p class="text-label text-primary uppercase">
+        {label}
+    </p>
+    <Tag class="font-display text-headline">
+        {title}
+    </Tag>
+    
+    <slot />
+</div>

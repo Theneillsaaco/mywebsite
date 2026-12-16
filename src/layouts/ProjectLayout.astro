@@ -1,0 +1,69 @@
+---
+import PageLayout from "./PageLayout.astro";
+import ProjectCover from '../components/portfolio/ProjectCover.astro';
+import Button from '../components/ui/Button.astro';
+import Chip from '../components/ui/Chip.astro';
+import type { Project } from '../lib/projects';
+
+interface Props {
+    project: Project;
+}
+
+const { project } = Astro.props;
+const { title, summary, stack, repo, demo } = project.data;
+---
+
+<PageLayout title={title} description={summary}>
+    <article class="page-container grid gap-6 pt-4 pb-14 md:pb-28">
+        <Button
+            href="/portfolio"
+            variant="text"
+            icon="material-symbols:arrow-back-rounded"
+            class="justify-self-start"
+        >
+            All projects
+        </Button>
+
+        <header class="grid gap-8">
+            <ProjectCover project={project} large />
+
+            <div class="enter grid max-w-176 gap-4">
+                <h1 class="font-display text-headline">
+                    {title}
+                </h1>
+
+                <p class="text-body-lg text-on-surface-variant">
+                    {summary}
+                </p>
+
+                {
+                    stack.length > 0 && (
+                        <ul class="flex flex-wrap gap-2">
+                            {stack.map(s => 
+                                <li>
+                                    <Chip tonal>{s}</Chip>
+                                </li>
+                            )}
+                        </ul>
+                    )
+                }
+                {
+                    (repo || demo) && (
+                        <div class="mt-2 flex flex-wrap gap-3">
+                            {repo && <Button href={repo} icon="github">Source</Button>}
+                            {demo && (
+                                <Button href={demo} variant="tonal" trailing="material-symbols:open-in-new-rounded">
+                                    Live demo
+                                </Button>
+                            )}
+                        </div>
+                    )
+                }
+            </div>
+        </header>
+
+        <div class="prose-md3 reveal">
+            <slot />
+        </div>
+    </article>
+</PageLayout>
