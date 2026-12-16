@@ -1,0 +1,25 @@
+---
+import { Icon } from "astro-icon/components";
+import { profile } from "../../data/profile";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-outline-variant py-6">
+    <div class="page-container flex items-center justify-between gap-4 text-sm">
+        <p class="text-on-surface-variant">
+            © {year} Theneillsaaco. Built with Astro, Tailwind and Material Design 3.
+        </p>
+
+        <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            data-ripple
+            class="grid size-10 shrink-0 place-items-center rounded-full text-xl text-on-surface-variant"
+        >
+            <Icon name="github" class="size-[1em]" aria-hidden="true" />
+        </a>
+    </div>
+</footer>

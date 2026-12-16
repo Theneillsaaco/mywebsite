@@ -1,0 +1,32 @@
+---
+import { Icon } from 'astro-icon/components';
+import { nav } from '../../data/profile';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => {
+      if (href.includes('#')) return false;
+      return href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
+};
+---
+
+<nav class="fixed inset-x-0 bottom-0 z-50 flex h-20 bg-surface-container pt-3 pb-4 md:hidden" aria-label="Main (mobile)">
+    {
+        nav.map(item => (
+            <a
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                class="group grid flex-1 content-start justify-items-center gap-1 text-xs font-medium text-on-surface-variant no-underline aria-[current=page]:text-on-surface"
+            >
+                <span
+                    data-ripple
+                    class="grid h-8 w-16 place-items-center rounded-full text-2xl group-aria-[current=page]:animate-indicator-in group-aria-[current=page]:bg-secondary-container group-aria-[current=page]:text-on-secondary-container"
+                >
+                    <Icon name={`material-symbols:${item.icon}-rounded`} class="size-[1em]" aria-hidden="true" />
+                </span>
+                <span>
+                    {item.label}
+                </span>
+            </a>
+        ))
+    }
+</nav>

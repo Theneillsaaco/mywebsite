@@ -1,0 +1,68 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '@fontsource-variable/google-sans';
+import '@fontsource-variable/google-sans-flex';
+import '../styles/global.css';
+import { buildThemeCss } from '../lib/theme';
+import { seedColor } from '../data/theme';
+import { profile } from '../data/profile';
+
+interface Props {
+    title?: string;
+    description?: string;
+}
+
+const {
+    title,
+    description = `${profile.name}'s personal site: about me and my software projects.`
+} = Astro.props;
+
+const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${profile.role}`;
+const themeCss = buildThemeCss(seedColor);
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth scroll-pt-20 motion-reduce:scroll-auto">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{fullTitle}</title>
+        <meta name="description" content={description} />
+        {canonical && <link rel="canonical" href={canonical} />}
+        <meta property="og:title" content={fullTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content="website" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="color-scheme" content="light dark" />
+
+        <style is:inline set:html={themeCss}></style>
+        <script is:inline>
+            // Resolve the theme (saved choice or system) before first paint,
+            // and again after every page swap.
+            (function () {
+                var mq = matchMedia('(prefers-color-scheme: dark)');
+                function apply() {
+                    var t = null;
+                    try { t = localStorage.getItem('theme'); } catch (e) {}
+                    document.documentElement.dataset.theme = t || (mq.matches ? 'dark' : 'light');
+                }
+                
+                apply();
+                if (!window.__themeHook) {
+                    window.__themeHook = true;
+                    document.addEventListener('astro:after-swap', apply);
+                    mq.addEventListener('change', apply);
+                }
+            })();
+        </script>
+        <ClientRouter />
+    </head>
+    <body class="min-h-dvh bg-surface font-sans text-base text-on-surface antialiased transition-colors duration-300 ease-standard max-md:pb-20">
+        <slot />
+
+        <script>
+            import '../scripts/ripple';
+        </script>
+    </body>
+</html>

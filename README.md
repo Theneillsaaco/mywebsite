@@ -1,43 +1,36 @@
-# Astro Starter Kit: Minimal
+# My website
 
-```sh
-bun create astro@latest -- --template minimal
+Personal site: Astro 7 + MDX + Tailwind CSS v4 + Material Design 3. Fonts: Google Sans (UI/body) and Google Sans Flex (display), self-hosted via Fontsource.
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Edit these first
 
-## 🚀 Project Structure
+| What | Where |
+| --- | --- |
+| Name, bio, links, stack, nav | `src/data/profile.ts` (set `email` to show the "Email me" button) |
+| Theme color (light + dark, all roles) | `src/data/theme.ts` (`seedColor`) |
+| Projects | `src/content/portfolio/*.mdx` (add `repo` / `demo` URLs in the frontmatter) |
+| Domain | `site` in `astro.config.mjs` (enables canonical URLs) |
 
-Inside of your Astro project, you'll see the following folders and files:
+## Structure
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```
+src/
+  components/  ui/ (Button, TopAppBar, NavigationBar, ThemeToggle, Footer)
+               sections/ (Hero, About, Stack, FeaturedProjects, Contact)
+               portfolio/ (ProjectCard, ProjectCover, TagFilter)
+  layouts/     BaseLayout, PageLayout, ProjectLayout
+  content/     portfolio/ (MDX, schema in src/content.config.ts)
+  pages/       index, portfolio/index, portfolio/[...slug], 404
+  styles/      global.css (Tailwind @theme tokens + the few custom bits: ripple, scroll-driven, prose)
+  lib/         theme.ts (seed -> MD3 color roles, build time), projects.ts
+  icons/       custom SVGs (logo, github); UI icons come from Material Symbols
+  assets/      add images here (use `cover` in project frontmatter)
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun install`             | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Adding a project = adding one `.mdx` file. A blog later = a second collection in `content.config.ts`.
