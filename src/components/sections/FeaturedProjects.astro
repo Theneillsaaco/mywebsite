@@ -1,0 +1,21 @@
+---
+import Button from '../ui/Button.astro';
+import SectionHead from '../ui/SectionHead.astro';
+import ProjectCard from '../portfolio/ProjectCard.astro';
+import { getFeaturedProjects } from '../../lib/projects';
+
+const projects = await getFeaturedProjects();
+---
+
+<section id="projects" class="py-14 md:py-24 lg:py-28">
+    <div class="page-container">
+        <div class="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-12">
+            <SectionHead label="Portfolio" title="Featured projects" class="reveal" />
+            <Button href="/portfolio" variant="tonal" trailing="material-symbols:arrow-forward-rounded">All projects</Button>
+        </div>
+
+        <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-5">
+            {projects.map((p, i) => <ProjectCard project={p} index={i} />)}
+        </div>
+    </div>
+</section>

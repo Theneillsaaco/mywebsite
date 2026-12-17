@@ -9,7 +9,7 @@ export async function getProjects(): Promise<Project[]> {
 }
 
 export async function getFeaturedProjects(): Promise<Project[]> {
-    return (await getProjects()).filter(p => p.data.featured)
+    return (await getProjects()).filter(p => p.data.featured);
 }
 
 // Tags sorted by how many projects use them.
