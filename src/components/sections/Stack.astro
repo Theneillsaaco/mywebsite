@@ -1,0 +1,32 @@
+---
+import { Icon } from 'astro-icon/components';
+import SectionHead from '../ui/SectionHead.astro';
+import Chip from '../ui/Chip.astro';
+import { stack } from '../../data/profile';
+---
+
+<section id="stack" class="bg-surface-container-lowest py-14 md:py-24 lg:py-28">
+    <div class="page-container">
+        <SectionHead label="Stack" title="What I work with" class="reveal mb-8 md:mb-12" />
+
+        <div class="grid gap-4 md:grid-cols-2">
+            {
+                stack.map((g, i) => (
+                    <article class="reveal grid gap-4 rounded-xl bg-surface-container p-6 transition-[border-radius] duration-500 ease-emphasized hover:rounded-[40px_20px_40px_20px]" style={`--i:${i % 2}`}>
+                        <h3 class="flex items-center gap-3 font-display text-title-lg">
+                            <Icon name={`material-symbols:${g.icon}-rounded`} class="size-6 text-primary" aria-hidden="true" />
+                            {g.group}
+                        </h3>
+                        <ul class="flex flex-wrap gap-2">
+                            {g.items.map(item => (
+                                <li>
+                                    <Chip>{item}</Chip>
+                                </li>
+                            ))}
+                        </ul>
+                    </article>
+                ))
+            }
+        </div>
+    </div>
+</section>

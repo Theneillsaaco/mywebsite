@@ -20,10 +20,10 @@ export const profile = {
 } as const;
 
 export const stack = [
-  { group: 'Languages', icon: 'code', items: ['C#', 'F#', 'TypeScript', 'C++', 'Lua', 'Python', 'Java'] },
+  { group: 'Languages', icon: 'code', items: ['C#', 'F#', 'TypeScript', 'Nixlang', 'C++', 'Lua', 'Python', 'Java'] },
   { group: 'Web', icon: 'language', items: ['Astro', 'Svelte', 'Tailwind', 'MDX'] },
-  { group: 'Systems & embedded', icon: 'memory', items: ['.NET', 'Qt / QML', 'Arduino', 'SignalR', 'C++'] },
-  { group: 'Tools', icon: 'build', items: ['Nix/NixOS', 'Git', 'GitHub Actions'] },
+  { group: 'Systems & embedded', icon: 'memory', items: ['.NET', 'Qt / QML', 'Postgres', 'SQLite', 'Arduino', 'Nixos', 'Arch Linux'] },
+  { group: 'Tools', icon: 'build', items: ['Nix', 'docker', 'Git', 'GitHub Actions'] },
 ] as const;
 
 export const nav = [
