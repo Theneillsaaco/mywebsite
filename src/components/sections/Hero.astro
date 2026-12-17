@@ -25,14 +25,22 @@ import { profile } from '../../data/profile';
         </div>
 
         <div
-            class="enter relative aspect-square w-[min(440px,78vw)] justify-self-center lg:w-[min(460px,100%)]"
-            style="--i: 2"
+            class="relative aspect-square w-[min(440px,78vw)] justify-self-center lg:w-[min(460px,100%)]"
             aria-hidden="true"
         >
-            <div class="absolute inset-0 animate-blob-a bg-primary-container"></div>
-            <div class="absolute right-0 bottom-[2%] aspect-square w-[46%] animate-blob-b bg-tertiary-container"></div>
-            <div class="absolute top-[12%] left-0 h-[14%] w-[34%] rotate-[-18deg] animate-float rounded-full bg-secondary-container"></div>
-            <Icon name="logo" class="absolute inset-0 m-auto size-1/3 text-on-primary-container" />
+            <!-- Outer wrappers play the one-off entrance, inner shapes loop. -->
+            <div class="pop absolute inset-0" style="--d: 150ms">
+                <div class="size-full animate-blob-a bg-primary-container will-change-transform"></div>
+            </div>
+            <div class="pop absolute right-0 bottom-[2%] aspect-square w-[46%]" style="--d: 450ms">
+                <div class="size-full animate-blob-b bg-tertiary-container will-change-transform"></div>
+            </div>
+            <div class="pop absolute top-[12%] left-0 h-[14%] w-[34%]" style="--d: 650ms">
+                <div class="size-full rotate-[-18deg] animate-float rounded-full bg-secondary-container"></div>
+            </div>
+            <div class="pop absolute inset-0 m-auto size-1/3" style="--d: 800ms">
+                <Icon name="logo" class="size-full animate-bob text-on-primary-container" />
+            </div>
         </div>
     </div>
 </section>
