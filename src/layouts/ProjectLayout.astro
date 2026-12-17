@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import PageLayout from "./PageLayout.astro";
 import ProjectCover from '../components/portfolio/ProjectCover.astro';
 import Button from '../components/ui/Button.astro';
@@ -16,7 +17,7 @@ const { title, summary, stack, repo, demo } = project.data;
 <PageLayout title={title} description={summary}>
     <article class="page-container grid gap-6 pt-4 pb-14 md:pb-28">
         <Button
-            href="/portfolio"
+            href={url('/portfolio')}
             variant="text"
             icon="material-symbols:arrow-back-rounded"
             class="justify-self-start"

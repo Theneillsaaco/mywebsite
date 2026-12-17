@@ -1,4 +1,5 @@
 ---
+import { url } from '../../lib/url';
 import { Icon } from 'astro-icon/components';
 import Button from '../ui/Button.astro';
 import Chip from '../ui/Chip.astro';
@@ -19,8 +20,8 @@ import { profile } from '../../data/profile';
                 {profile.tagline}
             </p>
             <div class="enter flex flex-wrap gap-3" style="--i: 3">
-                <Button href="/portfolio" trailing="material-symbols:arrow-forward-rounded">See my work</Button>
-                <Button href="/#contact" variant="tonal">Get in touch</Button>
+                <Button href={url('/portfolio')} trailing="material-symbols:arrow-forward-rounded">See my work</Button>
+                <Button href={url('/#contact')} variant="tonal">Get in touch</Button>
             </div>
         </div>
 

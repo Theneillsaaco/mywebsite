@@ -1,4 +1,5 @@
 ---
+import { url } from '../../lib/url';
 import ProjectCover from './ProjectCover.astro';
 import Chip from '../ui/Chip.astro';
 import type { Project } from '../../lib/projects';
@@ -13,7 +14,7 @@ const { title, summary, tags } = project.data;
 ---
 
 <a
-    href={`/portfolio/${project.id}`}
+    href={url(`/portfolio/${project.id}`)}
     data-tags={tags.join('|')}
     data-ripple
     style={`--i:${index % 3}`}

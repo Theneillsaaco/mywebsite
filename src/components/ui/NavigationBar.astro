@@ -1,8 +1,9 @@
 ---
+import { url, stripBase } from '../../lib/url';
 import { Icon } from 'astro-icon/components';
 import { nav } from '../../data/profile';
 
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const path = stripBase(Astro.url.pathname);
 const isActive = (href: string) => {
       if (href.includes('#')) return false;
       return href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
@@ -13,7 +14,7 @@ const isActive = (href: string) => {
     {
         nav.map(item => (
             <a
-                href={item.href}
+                href={url(item.href)}
                 aria-current={isActive(item.href) ? 'page' : undefined}
                 class="group grid flex-1 content-start justify-items-center gap-1 text-xs font-medium text-on-surface-variant no-underline aria-[current=page]:text-on-surface"
             >
