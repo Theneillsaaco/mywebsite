@@ -9,9 +9,9 @@ import { profile } from '../../data/profile';
 <section class="pt-4 pb-12 md:pb-24">
     <div class="page-container grid min-h-[min(720px,calc(100svh-6rem))] items-center gap-8 md:gap-16 lg:grid-cols-[1.25fr_1fr]">
         <div class="grid max-w-xl justify-items-start gap-6">
-            <Chip tonal class="enter" style="--i: 0">
-                <Icon name="material-symbols:rocket-launch" class="icon" aria-hidden="true" />
-                {profile.role} · {profile.location}
+            <Chip tonal class="enter max-w-full whitespace-normal!" style="--i: 0">
+                <Icon name="material-symbols:rocket-launch" class="icon shrink-0" aria-hidden="true" />
+                <span>{profile.role} · {profile.location}</span>
             </Chip>
             <h1 class="enter font-display text-display" style="--i: 1">
                 Hi, I'm <span class="text-primary">{profile.name}</span>.
