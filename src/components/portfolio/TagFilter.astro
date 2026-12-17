@@ -1,0 +1,45 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  tags: string[];
+}
+
+const { tags } = Astro.props;
+const chip = "group inline-flex min-h-8 cursor-pointer items-center rounded-sm border border-outline-variant px-3 py-1 text-sm font-medium text-on-surface-variant transition-colors duration-200 ease-standard aria-pressed:border-transparent aria-pressed:bg-secondary-container aria-pressed:text-on-secondary-container";
+const check = "h-[1.25em] w-0 opacity-0 transition-all duration-200 ease-standard group-aria-pressed:me-2 group-aria-pressed:w-[1.25em] group-aria-pressed:opacity-100";
+---
+
+<div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by tag">
+    <button type="button" class={chip} data-filter="all" aria-pressed="true" data-ripple>
+        <Icon name="material-symbols:check-rounded" class={check} aria-hidden="true" />
+        All
+    </button>
+    {
+        tags.map(tag => (
+            <button type="button" class={chip} data-filter={tag} aria-pressed="false" data-ripple>
+                <Icon name="material-symbols:check-rounded" class={check} aria-hidden="true" />
+                {tag}
+            </button>
+        ))
+    }
+</div>
+
+<script>
+  // Delegated so it survives view-transition page swaps.
+  document.addEventListener('click', (e) => {
+    if (!(e.target instanceof Element)) return;
+    const btn = e.target.closest<HTMLButtonElement>('[data-filter]');
+    if (!btn) return;
+
+    const tag = btn.dataset.filter ?? 'all';
+    document
+      .querySelectorAll<HTMLButtonElement>('[data-filter]')
+      .forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+
+    document.querySelectorAll<HTMLElement>('[data-tags]').forEach((card) => {
+      const tags = (card.dataset.tags ?? '').split('|');
+      card.hidden = tag !== 'all' && !tags.includes(tag);
+    });
+  });
+</script>

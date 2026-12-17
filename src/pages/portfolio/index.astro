@@ -1,0 +1,28 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import SectionHead from '../../components/ui/SectionHead.astro';
+import ProjectCard from '../../components/portfolio/ProjectCard.astro';
+import TagFilter from '../../components/portfolio/TagFilter.astro';
+import { getProjects, collectTags } from '../../lib/projects';
+
+const projects = await getProjects();
+const tags = collectTags(projects);
+---
+
+<PageLayout title="Portfolio" description="Selected software projects: engineering tools, web, embedded and Linux desktop.">
+    <section class="page-container grid gap-6 pt-4 pb-14 md:pb-28">
+        <SectionHead label="Portfolio" title="Things I've build" as="h1" class="enter max-w-2xl">
+            <p class="text-body-lg text-on-surface-variant">
+                Engineering tools, web, embedded and Linux desktop work. Filter by tag.
+            </p>
+        </SectionHead>
+
+        <div class="enter" style="--i: 1">
+            <TagFilter tags={tags} />
+        </div>
+
+        <div class="mt-2 grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-5">
+            {projects.map((p, i) => <ProjectCard project={p} index={i} />)}
+        </div>
+    </section>
+</PageLayout>
