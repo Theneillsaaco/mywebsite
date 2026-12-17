@@ -1,0 +1,45 @@
+---
+title: AeroCEM
+summary: A computational aerodynamics and generative manufacturing engine that optimizes motorsport rear wings with a genetic algorithm, in F# and C#.
+order: 1
+icon: air
+tone: secondary
+tags: [Aerodynamics, F#, C#, Optimization, Generative Design]
+stack: [F#, C#, .NET, PicoGK, ShapeKernel, xUnit]
+featured: false
+---
+
+import Warning from '../../components/Warning.astro';
+
+<Warning title="Private project" icon="material-symbols:lock-rounded">
+    AeroCEM is private for now, so the source code isn't public yet.
+</Warning>
+
+AeroCEM is a computational aerodynamics and generative manufacturing engine for motorsport rear wings, inspired by the architecture of LEAP 71's Noyron. A fast physics model scores wing designs, a genetic algorithm evolves them, and a voxel geometry pipeline turns the winner into a manufacturable mesh. The current target is a Time Attack rear wing, optimized for downforce in ground effect, with earlier context coming from Formula Student.
+
+The solution is layered, with a strict split between pure math, optimization and geometry. F# carries the physics and the engine, C# carries the geometry through PicoGK, and the two interoperate directly inside one .NET solution.
+
+## What I built
+
+- **Physics layers in F#:** mathematics, aerodynamics (NACA profiles, lift, drag, boundary layer), panel method and solvers, kept free of geometry concerns.
+- **Parametric wings with CST:** profiles are described by Class-Shape Transform coefficients, so the optimizer works on a small continuous parameter set.
+- **Genetic algorithm:** built for scale, with runs of 2000+ individuals and 1000+ generations. A fast model filters candidates and only the best go to high fidelity, instead of running high fidelity on the whole population.
+- **Smooth infeasibility scoring:** instead of one hard penalty for every invalid wing, scores are ordered in three levels (degenerate, self-intersecting, constraint-violating), each with its own gradient so the GA always has a direction to follow.
+- **Geometry pipeline in C#:** `WingBridge` converts an individual into a lofted wing, `WingloftProducer` builds the mesh, and PicoGK voxelizes it and exports STL. A full-span export mirrors the half-span used in the solver.
+- **Validation:** an xUnit suite checked against the UIUC airfoil database (NACA 0012 reference data), plus Python scripts that verify numerical methods before I port them to F#.
+
+## How I work
+
+- **Diagnostic first:** when the cause is unclear, I add targeted logging, verify numerically and only then propose a fix. No rewrites based on unverified hypotheses.
+- **Isolated changes:** each fix addresses one issue, so test results are never confounded.
+- **Run, paste, iterate:** I apply a change, run `dotnet test`, `dotnet fsi` scripts and the STL tools, and feed the exact output back into the next step.
+- **Separation of concerns:** the half-span lives in the solver and the mirror step lives at the export boundary. The attack angle is a flow condition, not a rotation of the solid, so the GA never has to re-loft or re-voxelize.
+
+## What I learned
+
+- The GA finds every inconsistency between modules. A physically impossible lift-to-drag ratio came from two modules using different stall boundaries, and the optimizer exploited the gap.
+- Gradient continuity matters more than penalty size. Hard cliffs give an evolutionary search nothing to climb.
+- Units need to be explicit at boundaries: the physics works in meters and PicoGK expects millimeters.
+- Mirroring a mesh is not trivial: point order, normals and root seams all have to stay consistent or the solid ends up with inward-facing triangles.
+- Voxel resolution shows up directly in the geometry, with leading-edge artifacts at low resolution.
+- Building this has been my way into aerospace engineering, one concept at a time, validated against reference data instead of trusted by feel.
