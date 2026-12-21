@@ -6,8 +6,9 @@ import { url } from '../lib/url';
 export const GET: APIRoute = async ({ site }) => {
     const projects = await getProjects();
     const paths = ['/', '/portfolio/', ...projects.map((p) => `/portfolio/${p.id}/`)];
+    const lastmod = new Date().toISOString().slice(0, 10);
     const entries = site
-        ? paths.map((path) => `  <url><loc>${new URL(url(path), site).href}</loc></url>`)
+        ? paths.map((path) => `  <url><loc>${new URL(url(path), site).href}</loc><lastmod>${lastmod}</lastmod></url>`)
         : [];
 
     return new Response(

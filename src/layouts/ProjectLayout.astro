@@ -21,6 +21,8 @@ const jsonLd = {
     description: summary,
     keywords: stack.join(', '),
     author: { '@type': 'Person', name: profile.name },
+    ...(repo && { codeRepository: repo }),
+    ...(Astro.site && { image: new URL(url('/og.png'), Astro.site).href }),
     ...(Astro.site && { url: new URL(Astro.url.pathname, Astro.site).href }),
 };
 ---
