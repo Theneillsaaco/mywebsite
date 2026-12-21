@@ -1,0 +1,11 @@
+---
+import { logoShapes, logoViewBox } from '../../lib/logo';
+
+interface Props {
+    class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg class={className} viewBox={logoViewBox} fill="currentColor" aria-hidden="true" set:html={logoShapes} />

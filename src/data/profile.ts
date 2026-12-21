@@ -6,6 +6,9 @@ export const profile = {
     location: 'Dominican Republic',
     tagline:
         'I build things across systems programming, web, embedded and desktop tooling, from physics engines in .NET to Robots.',
+    // Search engines and link previews show this (keep it under ~160 characters).
+    seoDescription:
+        'Isaac De Peña, software developer and prospective aerospace engineering student from the Dominican Republic. Projects in F#, C#, Astro, Qt/QML and NixOS.',
     about: [
         "I'm a Prospective Aerospace Engineering Student and software developer from the Dominican Republic. I like working close to the metal as much as I like building polished interfaces, and I usually end up doing both in the same project.",
         'Lately that means F# and C# for engineering software, Astro and TypeScript for the web, QML for desktop UI, and a fully declarative NixOS setup that I tune way too much.',

@@ -5,6 +5,7 @@ import ProjectCover from '../components/portfolio/ProjectCover.astro';
 import Button from '../components/ui/Button.astro';
 import Chip from '../components/ui/Chip.astro';
 import type { Project } from '../lib/projects';
+import { profile } from '../data/profile';
 
 interface Props {
     project: Project;
@@ -12,9 +13,19 @@ interface Props {
 
 const { project } = Astro.props;
 const { title, summary, stack, repo, demo } = project.data;
+
+const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: title,
+    description: summary,
+    keywords: stack.join(', '),
+    author: { '@type': 'Person', name: profile.name },
+    ...(Astro.site && { url: new URL(Astro.url.pathname, Astro.site).href }),
+};
 ---
 
-<PageLayout title={title} description={summary}>
+<PageLayout title={title} description={summary} type="article" jsonLd={jsonLd}>
     <article class="page-container grid grid-cols-[minmax(0,1fr)] gap-6 pt-4 pb-14 md:pb-28">
         <Button
             href={url('/portfolio')}

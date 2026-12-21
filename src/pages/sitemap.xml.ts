@@ -1,0 +1,23 @@
+import type { APIRoute } from 'astro';
+import { getProjects } from '../lib/projects';
+import { url } from '../lib/url';
+
+// New projects are picked up automatically. Add new static pages to this list.
+export const GET: APIRoute = async ({ site }) => {
+    const projects = await getProjects();
+    const paths = ['/', '/portfolio/', ...projects.map((p) => `/portfolio/${p.id}/`)];
+    const entries = site
+        ? paths.map((path) => `  <url><loc>${new URL(url(path), site).href}</loc></url>`)
+        : [];
+
+    return new Response(
+        [
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+            ...entries,
+            '</urlset>',
+            '',
+        ].join('\n'),
+        { headers: { 'Content-Type': 'application/xml' } },
+    );
+};

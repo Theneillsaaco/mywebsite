@@ -5,9 +5,27 @@ import About from "../components/sections/About.astro";
 import Stack from '../components/sections/Stack.astro';
 import FeaturedProjects from '../components/sections/FeaturedProjects.astro';
 import Contact from '../components/sections/Contact.astro';
+import { profile } from '../data/profile';
+import { url } from '../lib/url';
+
+const home = Astro.site ? new URL(url('/'), Astro.site).href : undefined;
+
+const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    mainEntity: {
+        '@type': 'Person',
+        name: profile.name,
+        description: profile.seoDescription,
+        ...(home && { url: home }),
+        sameAs: [profile.github],
+        address: { '@type': 'PostalAddress', addressCountry: 'DO' },
+        knowsAbout: ['Aerospace engineering', 'Systems programming', 'Web development', 'Embedded systems'],
+    },
+};
 ---
 
-<PageLayout>
+<PageLayout jsonLd={jsonLd}>
     <Hero />
     <About />
     <Stack />
