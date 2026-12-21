@@ -20,20 +20,24 @@ const tones = {
 <div
     class:list={[
         'relative grid place-items-center overflow-hidden',
-        // decorative circles, tinted with the cover's own text color
-        'before:absolute before:-top-[30%] before:-right-[12%] before:aspect-square before:w-[70%] before:rounded-full before:bg-current before:opacity-[0.08] before:content-[\'\']',
-        'after:absolute after:-bottom-[22%] after:left-[8%] after:aspect-square after:w-[34%] after:rounded-full after:bg-current after:opacity-[0.08] after:content-[\'\']',
-        large ? 'aspect-[21/9] rounded-2xl' : 'aspect-[16/10] rounded-lg',
+        // decorative Expressive shapes, tinted with the cover's own text color
+        'before:absolute before:-top-[34%] before:-right-[14%] before:aspect-square before:w-[74%] before:bg-current before:opacity-[0.08] before:content-[\'\'] before:shape-sunny before:transition-[clip-path,rotate] before:duration-700 before:ease-spring-spatial md:group-hover/card:before:rotate-12 md:group-hover/card:before:shape-flower',
+        'after:absolute after:-bottom-[22%] after:left-[6%] after:aspect-square after:w-[36%] after:bg-current after:opacity-[0.08] after:content-[\'\'] after:shape-clover after:transition-[clip-path,rotate] after:duration-700 after:ease-spring-spatial md:group-hover/card:after:-rotate-12 md:group-hover/card:after:shape-cookie',
+        large ? 'aspect-[21/9] rounded-2xl' : 'aspect-[16/10] rounded-lg-plus',
         tones[tone],
     ]}
     transition:name={`cover-${project.id}`}
     aria-hidden="true"
 >
-    <Icon
-        name={`material-symbols:${icon}-rounded`}
+    <span
         class:list={[
-            'z-10 size-[28%] transition-transform duration-500 ease-emphasized md:group-hover/card:-rotate-6 md:group-hover/card:scale-[1.14]',
-            large ? 'max-w-32 max-h-32' : 'max-w-24 max-h-24',
+            'z-10 grid aspect-square place-items-center bg-current/12 shape-cookie transition-[clip-path,rotate,scale] duration-500 ease-spring-spatial md:group-hover/card:rotate-6 md:group-hover/card:scale-105 md:group-hover/card:shape-flower',
+            large ? 'w-[24%] max-w-52' : 'w-[40%] max-w-36',
         ]}
-    />
+    >
+        <Icon
+            name={`material-symbols:${icon}-rounded`}
+            class="size-[46%] transition-transform duration-500 ease-spring-spatial md:group-hover/card:-rotate-6"
+        />
+    </span>
 </div>

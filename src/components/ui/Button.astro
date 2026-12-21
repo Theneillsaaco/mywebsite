@@ -1,16 +1,19 @@
 ---
 import { Icon } from "astro-icon/components";
+import { buttonClasses, type ButtonShape, type ButtonSize, type ButtonVariant } from '../../lib/button';
 
 interface Props {
-	href?: string;
-    variant?: 'filled' | 'tonal' | 'outlined' | 'outlined-container' | 'text';
+    href?: string;
+    variant?: ButtonVariant;
+    size?: ButtonSize;
+    shape?: ButtonShape;
     icon?: string;
     trailing?: string;
     class?: string;
     [key: string]: unknown;
 }
 
-const { href, variant = 'filled', icon, trailing, class: className, ...rest } = Astro.props;
+const { href, variant = 'filled', size = 'sm', shape = 'round', icon, trailing, class: className, ...rest } = Astro.props;
 
 const Tag = href ? 'a' : 'button';
 const attrs: Record<string, any> = href
@@ -19,33 +22,25 @@ const attrs: Record<string, any> = href
         : {}
     : { type: 'button' };
 
-const base = 'group/btn inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-full border border-transparent px-6 py-2.5 text-sm font-medium tracking-[0.01em] no-underline transition-[border-radius,box-shadow] duration-300 ease-emphasized active:rounded-md has-[>.icon:first-child]:ps-4 has-[>.icon.trailing]:pe-4';
-
-const variants = {
-    filled: 'bg-primary text-on-primary hover:shadow-elev-1',
-    tonal: 'bg-secondary-container text-on-secondary-container hover:shadow-elev-1',
-    outlined: 'border-outline text-primary',
-    'outlined-container': 'border-on-primary-container/50 text-on-primary-container',
-    text: 'px-3 text-primary' 
-}
+const iconSize = size === 'xs' || size === 'sm' ? 'icon' : size === 'md' ? 'icon text-[1.25em]' : 'icon text-[1.5em]';
 ---
 
-<Tag 
+<Tag
     href={href}
-    class:list={[base, variants[variant], className]}
+    class:list={[buttonClasses({ variant, size, shape }), className]}
     data-ripple
     {...attrs}
     {...rest}
 >
-    {icon && <Icon name={icon} class="icon" aria-hidden="true" />}
+    {icon && <Icon name={icon} class={iconSize} aria-hidden="true" />}
     <span>
         <slot />
     </span>
     {
         trailing && (
-            <Icon 
+            <Icon
                 name={trailing}
-                class="icon trailing transition-transform duration-300 ease-emphasized group-hover/btn:translate-x-1"
+                class={`${iconSize} trailing transition-transform duration-500 ease-spring-spatial group-hover/btn:translate-x-1`}
                 aria-hidden="true"
             />
         )

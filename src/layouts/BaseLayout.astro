@@ -2,9 +2,10 @@
 import { url } from '../lib/url';
 import { ClientRouter } from 'astro:transitions';
 import '@fontsource-variable/google-sans';
-import '@fontsource-variable/google-sans-flex';
+import '@fontsource-variable/google-sans-flex/full.css';
 import '../styles/global.css';
 import { buildThemeCss } from '../lib/theme';
+import { buildShapesCss } from '../lib/shapes';
 import { seedColor } from '../data/theme';
 import { profile } from '../data/profile';
 
@@ -19,7 +20,7 @@ const {
 } = Astro.props;
 
 const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${profile.role}`;
-const themeCss = buildThemeCss(seedColor);
+const themeCss = buildThemeCss(seedColor) + buildShapesCss();
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
 ---
 
@@ -59,7 +60,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
         </script>
         <ClientRouter />
     </head>
-    <body class="min-h-dvh bg-surface font-sans text-base text-on-surface antialiased transition-colors duration-300 ease-standard max-md:pb-20">
+    <body class="min-h-dvh bg-surface font-sans text-base text-on-surface antialiased transition-colors duration-200 ease-spring-effects max-md:pb-24">
         <slot />
 
         <script>

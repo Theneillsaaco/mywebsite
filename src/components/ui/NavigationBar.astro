@@ -10,24 +10,27 @@ const isActive = (href: string) => {
 };
 ---
 
-<nav class="fixed inset-x-0 bottom-0 z-50 flex h-20 bg-surface-container pt-3 pb-4 md:hidden" aria-label="Main (mobile)">
-    {
-        nav.map(item => (
-            <a
-                href={url(item.href)}
-                aria-current={isActive(item.href) ? 'page' : undefined}
-                class="group grid flex-1 content-start justify-items-center gap-1 text-xs font-medium text-on-surface-variant no-underline aria-[current=page]:text-on-surface"
-            >
-                <span
-                    data-ripple
-                    class="grid h-8 w-16 place-items-center rounded-full text-2xl group-aria-[current=page]:animate-indicator-in group-aria-[current=page]:bg-secondary-container group-aria-[current=page]:text-on-secondary-container"
-                >
-                    <Icon name={`material-symbols:${item.icon}-rounded`} class="size-[1em]" aria-hidden="true" />
-                </span>
-                <span>
-                    {item.label}
-                </span>
-            </a>
-        ))
-    }
+<!-- Expressive floating toolbar (vibrant): the selected destination expands to show its label. -->
+<nav class="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center md:hidden" aria-label="Main (mobile)">
+    <ul class="pointer-events-auto flex items-center gap-1 rounded-full bg-primary-container p-2 text-on-primary-container shadow-elev-3">
+        {
+            nav.map(item => (
+                <li>
+                    <a
+                        href={url(item.href)}
+                        aria-current={isActive(item.href) ? 'page' : undefined}
+                        data-ripple
+                        class="group motion-shape flex h-12 min-w-12 items-center justify-center rounded-(--r) px-3 text-2xl text-on-primary-container no-underline [--r:24px] active:[--r:12px] aria-[current=page]:bg-primary aria-[current=page]:text-on-primary"
+                    >
+                        <Icon name={`material-symbols:${item.icon}-rounded`} class="size-[1em] flex-none" aria-hidden="true" />
+                        <span class="grid grid-cols-[0fr] overflow-hidden group-aria-[current=page]:animate-label-in group-aria-[current=page]:grid-cols-[1fr]">
+                            <span class="min-w-0 overflow-hidden ps-2 text-sm font-semibold whitespace-nowrap">
+                                {item.label}
+                            </span>
+                        </span>
+                    </a>
+                </li>
+            ))
+        }
+    </ul>
 </nav>

@@ -5,25 +5,27 @@ import { profile } from "../../data/profile";
 
 <section id="contact" class="py-14 md:py-24 lg:py-28">
     <div class="page-container">
-        <div class="reveal grid justify-items-start gap-4 rounded-2xl bg-primary-container p-7 text-on-primary-container transition-[border-radius] duration-500 ease-emphasized hover:rounded-[72px_28px_72px_28px] md:p-16">
-            <p class="text-label uppercase">
+        <div class="reveal motion-card relative grid justify-items-start gap-4 overflow-hidden rounded-2xl bg-primary p-7 text-on-primary hover:rounded-[96px_28px_96px_28px] md:p-16">
+            <div class="pointer-events-none absolute -top-[30%] -right-[8%] aspect-square w-[min(26rem,70%)] animate-morph-a bg-on-primary/10" aria-hidden="true"></div>
+
+            <p class="relative text-label uppercase">
                 Contact
             </p>
-            <h2 class="font-display text-headline">
+            <h2 class="relative font-display text-headline">
                Let's build something. 
             </h2>
-            <p class="max-w-136 text-body-lg">
+            <p class="relative max-w-136 text-body-lg">
                 Have a project, an idea or just want to say hi? The best places to find me are below.
             </p>
-            <div class="mt-2 flex flex-wrap gap-3">
+            <div class="relative mt-2 flex flex-wrap gap-3">
                 {
                     profile.email && (
-                        <Button href={`mailto:${profile.email}`} icon="material-symbols:mail-rounded">
+                        <Button href={`mailto:${profile.email}`} size="md" variant="tertiary" icon="material-symbols:mail-rounded">
                             Email me
                         </Button>
                     )
                 }
-                <Button href={profile.github} variant="outlined-container" icon="github">GitHub</Button>
+                <Button href={profile.github} size="md" variant="outlined-on-primary" icon="github">GitHub</Button>
             </div>
         </div>
     </div>

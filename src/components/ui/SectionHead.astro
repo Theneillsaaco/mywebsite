@@ -9,8 +9,8 @@ interface Props {
 const { label, title, as: Tag = 'h2', class: className } = Astro.props;
 ---
 
-<div class:list={['grid max-w-xl gap-3', className]}>
-    <p class="text-label text-primary uppercase">
+<div class:list={['grid max-w-xl justify-items-start gap-3', className]}>
+    <p class="rounded-full bg-tertiary-container px-3.5 py-1.5 text-label text-on-tertiary-container uppercase">
         {label}
     </p>
     <Tag class="font-display text-headline">
