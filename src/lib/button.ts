@@ -19,8 +19,8 @@ const variants: Record<ButtonVariant, string> = {
     filled: 'bg-primary text-on-primary hover:shadow-elev-1',
     tonal: 'bg-secondary-container text-on-secondary-container hover:shadow-elev-1',
     tertiary: 'bg-tertiary-container text-on-tertiary-container hover:shadow-elev-1',
-    outlined: 'border-outline text-primary',
-    'outlined-on-primary': 'border-on-primary/50 text-on-primary',
+    outlined: 'border-outline! text-primary',
+    'outlined-on-primary': 'border-on-primary/50! text-on-primary',
     text: 'text-primary',
     toggle: 'bg-surface-container-high text-on-surface-variant aria-pressed:bg-primary aria-pressed:text-on-primary',
 };

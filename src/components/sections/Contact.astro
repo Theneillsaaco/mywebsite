@@ -5,19 +5,20 @@ import { profile } from "../../data/profile";
 
 <section id="contact" class="py-14 md:py-24 lg:py-28">
     <div class="page-container">
-        <div class="reveal motion-card relative grid justify-items-start gap-4 overflow-hidden rounded-2xl bg-primary p-7 text-on-primary hover:rounded-[96px_28px_96px_28px] md:p-16">
-            <div class="pointer-events-none absolute -top-[30%] -right-[8%] aspect-square w-[min(26rem,70%)] animate-morph-a bg-on-primary/10" aria-hidden="true"></div>
+        <div class="group/contact contact-reveal motion-card relative grid justify-items-start gap-4 overflow-hidden rounded-2xl bg-primary p-7 text-on-primary hover:rounded-[96px_28px_96px_28px] md:p-16 md:hover:-translate-y-1 hover:shadow-elev-3">
+            <div class="pointer-events-none absolute -bottom-[26%] -left-[6%] aspect-square w-[min(15rem,45%)] animate-morph-b bg-on-primary/8 transition-[scale] duration-700 ease-spring-spatial will-change-[clip-path] group-hover/contact:scale-150" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute -top-[30%] -right-[8%] aspect-square w-[min(26rem,70%)] animate-morph-a bg-on-primary/10 transition-[scale,translate] duration-700 ease-spring-spatial will-change-[clip-path] group-hover/contact:-translate-x-6 group-hover/contact:scale-125" aria-hidden="true"></div>
 
-            <p class="relative text-label uppercase">
+            <p class="reveal relative text-label uppercase" style="--i: 1">
                 Contact
             </p>
-            <h2 class="relative font-display text-headline">
+            <h2 class="reveal relative font-display text-headline" style="--i: 2">
                Let's build something. 
             </h2>
-            <p class="relative max-w-136 text-body-lg">
+            <p class="reveal relative max-w-136 text-body-lg" style="--i: 3">
                 Have a project, an idea or just want to say hi? The best places to find me are below.
             </p>
-            <div class="relative mt-2 flex flex-wrap gap-3">
+            <div class="reveal relative mt-2 flex flex-wrap gap-3" style="--i: 4">
                 {
                     profile.email && (
                         <Button href={`mailto:${profile.email}`} size="md" variant="tertiary" icon="material-symbols:mail-rounded">

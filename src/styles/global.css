@@ -102,8 +102,14 @@
   --text-label--font-weight: 650;
 
   /* Named animations */
-  --animate-morph-a: morph-a 22s ease-in-out infinite, spin-slow 80s linear infinite;
-  --animate-morph-b: morph-b 14s ease-in-out infinite, drift 9s ease-in-out infinite;
+  --ease-spring-slow-spatial: linear(0, 0.0112, 0.0412, 0.0847, 0.1378, 0.1969, 0.2593, 0.3228, 0.3856, 0.4465, 0.5046, 0.5593, 0.6102, 0.6572, 0.7002, 0.7393, 0.7746, 0.8063, 0.8346, 0.8598, 0.8821, 0.9017, 0.9189, 0.934, 0.947, 0.9583, 0.9679, 0.9761, 0.9831, 0.9889, 0.9937, 0.9975, 1.0006, 1.0029, 1.0046, 1.0058, 1);
+  --animate-morph-a: morph-a 28s linear infinite, spin-slow 90s linear infinite, breathe 7s ease-in-out infinite;
+  --animate-morph-c: morph-c 18s linear infinite, spin-slow 40s linear infinite reverse;
+  --animate-orbit: orbit 46s linear infinite;
+  --animate-orbit-rev: orbit-rev 46s linear infinite;
+  --animate-orbit-fast: orbit 30s linear infinite reverse;
+  --animate-orbit-fast-rev: orbit-rev 30s linear infinite reverse;
+  --animate-morph-b: morph-b 20s linear infinite, drift 9s ease-in-out infinite;
   --animate-float: float 6s ease-in-out -2s infinite;
   --animate-bob: bob 5s ease-in-out infinite;
   --animate-indicator-in: indicator-in 500ms var(--ease-spring-spatial) both;
@@ -169,6 +175,12 @@ body {
    other when the clip-path changes (use transition-[clip-path]). */
 @utility shape-circle { clip-path: var(--shape-circle); }
 @utility shape-squircle { clip-path: var(--shape-squircle); }
+@utility shape-square { clip-path: var(--shape-square); }
+@utility shape-diamond { clip-path: var(--shape-diamond); }
+@utility shape-triangle { clip-path: var(--shape-triangle); }
+@utility shape-pentagon { clip-path: var(--shape-pentagon); }
+@utility shape-oval { clip-path: var(--shape-oval); }
+@utility shape-cookie6 { clip-path: var(--shape-cookie6); }
 @utility shape-cookie { clip-path: var(--shape-cookie); }
 @utility shape-sunny { clip-path: var(--shape-sunny); }
 @utility shape-burst { clip-path: var(--shape-burst); }
@@ -204,25 +216,6 @@ body {
     animation: bar-scroll linear both;
     animation-timeline: scroll(root block);
     animation-range: 0 96px;
-  }
-}
-
-/* Wavy linear progress (Expressive) that tracks page scroll. The wave is an
-   SVG mask over a solid color; the fill is scroll-driven, the wave scrolls
-   sideways on a loop. Browsers without scroll timelines just don't show it. */
-@utility wave-progress {
-  display: none;
-  pointer-events: none;
-
-  @supports (animation-timeline: scroll()) {
-    display: block;
-    background: var(--md-sys-color-primary);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M0 6Q6 0 12 6T24 6' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")
-      repeat-x 0 50% / 24px 12px;
-    animation:
-      wave-fill linear both,
-      wave-move 900ms linear infinite;
-    animation-timeline: scroll(root block), auto;
   }
 }
 
@@ -315,6 +308,17 @@ body {
   }
 }
 
+/* Contact card: rises, scales up and settles from a wobbly shape into its
+   resting corners. Fill is `backwards` only, so the hover corner morph keeps
+   working once the card has landed. */
+@utility contact-reveal {
+  @supports (animation-timeline: view()) {
+    animation: contact-in linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 90%;
+  }
+}
+
 /* Keyframes */
 @keyframes enter {
   from { opacity: 0; transform: translateY(28px); }
@@ -323,6 +327,14 @@ body {
 @keyframes reveal {
   from { opacity: 0; transform: translateY(40px) scale(0.98); }
   to { opacity: 1; transform: none; }
+}
+@keyframes contact-in {
+  from {
+    opacity: 0;
+    transform: translateY(72px) scale(0.92);
+    border-radius: 140px 32px 140px 32px;
+  }
+  60% { opacity: 1; }
 }
 @keyframes bar-scroll {
   from { background: transparent; box-shadow: none; }
@@ -336,14 +348,6 @@ body {
   from { grid-template-columns: 0fr; opacity: 0; }
   to { grid-template-columns: 1fr; opacity: 1; }
 }
-@keyframes wave-fill {
-  0% { clip-path: inset(0 100% 0 0); opacity: 0; }
-  1.5% { opacity: 1; }
-  100% { clip-path: inset(0 0 0 0); opacity: 1; }
-}
-@keyframes wave-move {
-  to { mask-position: 24px 50%; }
-}
 @keyframes ripple {
   0% { transform: scale(0); opacity: 0.18; }
   70% { opacity: 0.12; }
@@ -353,17 +357,35 @@ body {
   from { opacity: 0; transform: scale(0.55) rotate(-8deg); }
   to { opacity: 1; transform: none; }
 }
+/* Each shape is held for a beat, then springs into the next one. */
 @keyframes morph-a {
-  0%, 100% { clip-path: var(--shape-cookie); }
-  25% { clip-path: var(--shape-sunny); }
-  50% { clip-path: var(--shape-flower); }
-  75% { clip-path: var(--shape-burst); }
+  0%, 10% { clip-path: var(--shape-cookie); animation-timing-function: var(--ease-spring-slow-spatial); }
+  20%, 30% { clip-path: var(--shape-sunny); animation-timing-function: var(--ease-spring-slow-spatial); }
+  40%, 50% { clip-path: var(--shape-flower); animation-timing-function: var(--ease-spring-slow-spatial); }
+  60%, 70% { clip-path: var(--shape-pentagon); animation-timing-function: var(--ease-spring-slow-spatial); }
+  80%, 90% { clip-path: var(--shape-burst); animation-timing-function: var(--ease-spring-slow-spatial); }
+  100% { clip-path: var(--shape-cookie); }
 }
 @keyframes morph-b {
-  0%, 100% { clip-path: var(--shape-clover); }
-  33% { clip-path: var(--shape-circle); }
-  66% { clip-path: var(--shape-sunny); }
+  0%, 12% { clip-path: var(--shape-clover); animation-timing-function: var(--ease-spring-spatial); }
+  25%, 37% { clip-path: var(--shape-circle); animation-timing-function: var(--ease-spring-spatial); }
+  50%, 62% { clip-path: var(--shape-diamond); animation-timing-function: var(--ease-spring-spatial); }
+  75%, 87% { clip-path: var(--shape-triangle); animation-timing-function: var(--ease-spring-spatial); }
+  100% { clip-path: var(--shape-clover); }
 }
+@keyframes morph-c {
+  0%, 15% { clip-path: var(--shape-sunny); animation-timing-function: var(--ease-spring-spatial); }
+  35%, 50% { clip-path: var(--shape-cookie6); animation-timing-function: var(--ease-spring-spatial); }
+  70%, 85% { clip-path: var(--shape-square); animation-timing-function: var(--ease-spring-spatial); }
+  100% { clip-path: var(--shape-sunny); }
+}
+/* A beat of squash on the big shape so each morph feels alive. */
+@keyframes breathe {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.04; }
+}
+@keyframes orbit { to { rotate: 360deg; } }
+@keyframes orbit-rev { to { rotate: -360deg; } }
 @keyframes drift {
   0%, 100% { translate: 0 0; rotate: 0deg; }
   33% { translate: -10px -14px; rotate: 6deg; }

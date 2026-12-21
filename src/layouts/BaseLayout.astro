@@ -6,7 +6,7 @@ import '@fontsource-variable/google-sans-flex/full.css';
 import '../styles/global.css';
 import { buildThemeCss } from '../lib/theme';
 import { buildShapesCss } from '../lib/shapes';
-import { seedColor } from '../data/theme';
+import { seedColor, paletteScheme } from '../data/theme';
 import { profile } from '../data/profile';
 
 interface Props {
@@ -20,7 +20,7 @@ const {
 } = Astro.props;
 
 const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${profile.role}`;
-const themeCss = buildThemeCss(seedColor) + buildShapesCss();
+const themeCss = buildThemeCss(seedColor, paletteScheme) + buildShapesCss();
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
 ---
 
@@ -65,6 +65,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
 
         <script>
             import '../scripts/ripple';
+            import '../scripts/wave';
         </script>
     </body>
 </html>

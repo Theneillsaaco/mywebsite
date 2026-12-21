@@ -10,6 +10,55 @@ interface Props {
 const { project, large = false } = Astro.props;
 const { icon, tone } = project.data;
 
+// Each project gets its own arrangement of decorative objects, derived from its
+// id, so covers stop looking identical. Same id -> same layout on every build.
+const shapeNames = ['circle', 'square', 'diamond', 'triangle', 'pentagon', 'oval', 'cookie', 'cookie6', 'sunny', 'burst', 'flower', 'clover'] as const;
+const hover = ['flower', 'cookie', 'cookie6', 'burst', 'sunny', 'clover', 'pentagon'] as const;
+// Corner shapes get cropped by the cover, so only scalloped ones read as Material shapes there.
+const big = ['cookie', 'cookie6', 'sunny', 'burst', 'flower', 'clover'] as const;
+
+function rng(seed: string) {
+    let h = 2166136261;
+    for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+    return () => {
+        h = Math.imul(h ^ (h >>> 15), 2246822507) + 0x6d2b79f5;
+        return ((h ^ (h >>> 13)) >>> 0) / 4294967296;
+    };
+}
+
+const rand = rng(project.id);
+const between = (min: number, max: number) => min + rand() * (max - min);
+const pick = <T,>(list: readonly T[]) => list[Math.floor(rand() * list.length)];
+
+// Big shapes sit in the corners (partly cropped); small ones scatter around.
+const objects = [
+    ...Array.from({ length: 2 }, (_, i) => ({
+        kind: 'shape' as const,
+        shape: pick(big),
+        to: pick(hover),
+        size: between(48, 78),
+        x: i ? between(-18, 8) : between(62, 90),
+        y: i ? between(62, 86) : between(-34, -10),
+        rot: between(-25, 25),
+        spin: (i ? -1 : 1) * between(8, 22),
+        opacity: 0.08,
+    })),
+    ...Array.from({ length: 4 }, () => {
+        const kind = pick(['shape', 'ring', 'pill', 'dot'] as const);
+        return {
+            kind,
+            shape: pick(shapeNames),
+            to: pick(hover),
+            size: between(7, 16),
+            x: between(6, 88),
+            y: between(8, 84),
+            rot: between(-40, 40),
+            spin: between(-30, 30),
+            opacity: between(0.14, 0.26),
+        };
+    }),
+];
+
 const tones = {
     primary: 'bg-primary-container text-on-primary-container',
     secondary: 'bg-secondary-container text-on-secondary-container',
@@ -20,15 +69,26 @@ const tones = {
 <div
     class:list={[
         'relative grid place-items-center overflow-hidden',
-        // decorative Expressive shapes, tinted with the cover's own text color
-        'before:absolute before:-top-[34%] before:-right-[14%] before:aspect-square before:w-[74%] before:bg-current before:opacity-[0.08] before:content-[\'\'] before:shape-sunny before:transition-[clip-path,rotate] before:duration-700 before:ease-spring-spatial md:group-hover/card:before:rotate-12 md:group-hover/card:before:shape-flower',
-        'after:absolute after:-bottom-[22%] after:left-[6%] after:aspect-square after:w-[36%] after:bg-current after:opacity-[0.08] after:content-[\'\'] after:shape-clover after:transition-[clip-path,rotate] after:duration-700 after:ease-spring-spatial md:group-hover/card:after:-rotate-12 md:group-hover/card:after:shape-cookie',
         large ? 'aspect-[21/9] rounded-2xl' : 'aspect-[16/10] rounded-lg-plus',
         tones[tone],
     ]}
     transition:name={`cover-${project.id}`}
     aria-hidden="true"
 >
+    {
+        objects.map(o => (
+            <span
+                class:list={[
+                    'absolute block bg-current [rotate:var(--r)] transition-[clip-path,rotate] duration-700 ease-spring-spatial md:group-hover/card:[rotate:calc(var(--r)+var(--spin))]',
+                    o.kind === 'ring' && 'bg-transparent ring-[3px] ring-current ring-inset rounded-full',
+                    o.kind === 'dot' && 'rounded-full',
+                    o.kind === 'pill' && 'rounded-full',
+                    o.kind === 'shape' && '[clip-path:var(--from)] md:group-hover/card:[clip-path:var(--to)]',
+                ]}
+                style={`left:${o.x.toFixed(1)}%;top:${o.y.toFixed(1)}%;width:${o.size.toFixed(1)}%;aspect-ratio:${o.kind === 'pill' ? '3' : '1'};opacity:${o.opacity.toFixed(2)};--r:${o.rot.toFixed(0)}deg;--spin:${o.spin.toFixed(0)}deg;--from:var(--shape-${o.shape});--to:var(--shape-${o.to})`}
+            />
+        ))
+    }
     <span
         class:list={[
             'z-10 grid aspect-square place-items-center bg-current/12 shape-cookie transition-[clip-path,rotate,scale] duration-500 ease-spring-spatial md:group-hover/card:rotate-6 md:group-hover/card:scale-105 md:group-hover/card:shape-flower',

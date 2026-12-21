@@ -3,6 +3,7 @@
 import {
     Hct,
     SchemeExpressive,
+    SchemeTonalSpot,
     MaterialDynamicColors,
     argbFromHex,
     hexFromArgb,
@@ -34,17 +35,22 @@ function declarations(scheme: DynamicScheme): string {
         .join('');
 }
 
-// The Expressive variant puts its primary 240° around the hue wheel from the
-// source color (that is what makes the palette feel playful). Rotating the
-// source by the opposite amount keeps `seedColor` as the primary/brand hue.
-// Set this to 0 to get the stock Expressive palette for that seed instead.
+// 'tonal' is the original blue-ish palette built straight from the seed.
+// 'expressive' is the playful variant: it puts its primary 240° around the hue
+// wheel, so the source is rotated back to keep the seed as the brand hue.
 const PRIMARY_FROM_SEED_ROTATION = 120;
 
-export function buildThemeCss(seedHex: string, contrast = 0): string {
+export type PaletteScheme = 'tonal' | 'expressive';
+
+export function buildThemeCss(seedHex: string, scheme: PaletteScheme = 'tonal', contrast = 0): string {
     const seed = Hct.fromInt(argbFromHex(seedHex));
-    const source = Hct.from((seed.hue + PRIMARY_FROM_SEED_ROTATION) % 360, seed.chroma, seed.tone);
-    const light = declarations(new SchemeExpressive(source, false, contrast));
-    const dark = declarations(new SchemeExpressive(source, true, contrast));
+    const expressive = scheme === 'expressive';
+    const source = expressive
+        ? Hct.from((seed.hue + PRIMARY_FROM_SEED_ROTATION) % 360, seed.chroma, seed.tone)
+        : seed;
+    const Scheme = expressive ? SchemeExpressive : SchemeTonalSpot;
+    const light = declarations(new Scheme(source, false, contrast));
+    const dark = declarations(new Scheme(source, true, contrast));
 
     return [
         `:root{color-scheme:light dark;${light}}`,

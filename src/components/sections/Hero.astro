@@ -14,7 +14,7 @@ import { profile } from '../../data/profile';
                 <span>{profile.role} · {profile.location}</span>
             </Chip>
             <h1 class="enter font-display text-display" style="--i: 1">
-                Hi, I'm <span class="text-primary underline decoration-wavy decoration-[0.05em] underline-offset-[0.14em]">{profile.name}</span>.
+                Hi, I'm <span class="relative inline-block pb-[0.12em] text-primary">{profile.name}<svg data-wave="loop" class="pointer-events-none absolute inset-x-0 bottom-[-0.12em] h-[0.34em] w-full overflow-visible" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" /></svg></span>.
             </h1>
             <p class="enter text-body-lg text-on-surface-variant" style="--i: 2">
                 {profile.tagline}
@@ -36,8 +36,21 @@ import { profile } from '../../data/profile';
             <div class="pop absolute right-0 bottom-[2%] aspect-square w-[44%]" style="--d: 450ms">
                 <div class="size-full animate-morph-b bg-tertiary-container will-change-[clip-path]"></div>
             </div>
-            <div class="pop absolute top-[6%] right-[8%] aspect-square w-[17%]" style="--d: 600ms">
-                <div class="size-full animate-bob bg-secondary shape-clover"></div>
+
+            <!-- Satellites circling the big shape; each counter-rotates so it stays upright. -->
+            <div class="pop absolute inset-0" style="--d: 700ms">
+                <div class="absolute inset-0 animate-orbit">
+                    <div class="absolute top-[-2%] left-1/2 aspect-square w-[15%] -translate-x-1/2">
+                        <div class="size-full animate-orbit-rev"><div class="size-full animate-morph-c bg-secondary will-change-[clip-path]"></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="pop absolute inset-[6%]" style="--d: 900ms">
+                <div class="absolute inset-0 animate-orbit-fast">
+                    <div class="absolute bottom-[6%] left-[4%] aspect-square w-[9%]">
+                        <div class="size-full animate-orbit-fast-rev"><div class="size-full animate-bob rounded-full bg-tertiary"></div></div>
+                    </div>
+                </div>
             </div>
             <div class="pop absolute top-[18%] left-0 h-[14%] w-[34%]" style="--d: 650ms">
                 <div class="size-full rotate-[-18deg] animate-float rounded-full bg-secondary-container"></div>

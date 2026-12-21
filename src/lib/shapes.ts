@@ -7,17 +7,41 @@ const POINTS = 96;
 
 type Radius = (theta: number) => number;
 
+const TAU = Math.PI * 2;
+
+// Scalloped / star shapes: `n` rounded bumps.
 const lobes = (n: number, depth: number): Radius => (t) => 1 + depth * Math.cos(n * t);
-const squircle = (p: number): Radius => (t) =>
-    Math.pow(Math.pow(Math.abs(Math.cos(t)), p) + Math.pow(Math.abs(Math.sin(t)), p), -1 / p);
+
+// Regular polygon with softly rounded corners. `vertex` is the angle of the
+// first corner; `soft` is how round the corners get (lower = rounder). Built
+// as a smooth max of the polygon's edge distances, so it never has a sharp
+// corner, which is what Material's rounded-polygon shapes look like.
+const polygon_ = (n: number, soft: number, vertex = -Math.PI / 2): Radius => (t) => {
+    const step = TAU / n;
+    let sum = 0;
+    for (let k = 0; k < n; k++) {
+        const c = Math.cos(t - (vertex + step / 2 + k * step));
+        if (c > 0) sum += Math.pow(c, soft);
+    }
+    return Math.pow(sum, -1 / soft);
+};
+
+const oval = (ratio: number): Radius => (t) =>
+    ratio / Math.hypot(ratio * Math.cos(t), Math.sin(t));
 
 const shapes = {
     circle: () => 1,
-    squircle: squircle(4),
+    squircle: polygon_(4, 5, -Math.PI / 4),
+    square: polygon_(4, 9, -Math.PI / 4),
+    diamond: polygon_(4, 6),
+    triangle: polygon_(3, 6),
+    pentagon: polygon_(5, 10),
+    oval: oval(0.72),
+    cookie6: lobes(6, 0.05),
     cookie: lobes(9, 0.06),
     sunny: lobes(8, 0.1),
     burst: lobes(12, 0.09),
-    flower: lobes(6, 0.17),
+    flower: lobes(5, 0.15),
     clover: lobes(4, 0.2),
 } satisfies Record<string, Radius>;
 

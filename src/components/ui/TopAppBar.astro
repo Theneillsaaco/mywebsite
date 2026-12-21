@@ -50,6 +50,8 @@ const isActive = (href: string) => {
         </div>
     </div>
 
-    <!-- Wavy scroll progress -->
-    <div class="wave-progress absolute inset-x-0 -bottom-1.5 h-3" aria-hidden="true"></div>
+    <!-- Wavy scroll progress (drawn by scripts/wave.ts, rounded at the end) -->
+    <svg data-wave="scroll" class="pointer-events-none absolute inset-x-0 -bottom-1.5 h-3 w-full overflow-visible text-primary opacity-0 transition-opacity duration-200" aria-hidden="true">
+        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
 </header>
