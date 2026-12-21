@@ -7,8 +7,11 @@ const year = new Date().getFullYear();
 
 <footer class="border-t border-outline-variant py-6">
     <div class="page-container flex items-center justify-between gap-4 text-sm">
-        <p class="text-on-surface-variant">
-            © {year} Theneillsaaco. Built with Astro, Tailwind and Material 3 Expressive.
+        <p class="flex flex-wrap items-center gap-1 text-on-surface-variant">
+            © {year} Theneillsaaco. Built with 
+            <Icon name="material-symbols:favorite" class="w-3.5 h-3.5 text-red-500" aria-hidden="true" />
+            <span class="sr-only">love</span>
+            using Astro, Tailwind and Material 3 Expressive.
         </p>
 
         <a
