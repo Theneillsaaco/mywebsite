@@ -1,10 +1,11 @@
 @import 'tailwindcss';
 
 /* ---------------------------------------------------------------
-   Design tokens (Material Design 3)
+   Design tokens (Material 3 Expressive)
    Colors are generated from the seed in src/lib/theme.ts as
    --md-sys-color-*; `inline` makes utilities read them at runtime
-   so light/dark switching works.
+   so light/dark switching works. Shape polygons (--shape-*) come
+   from src/lib/shapes.ts and are injected in BaseLayout.
 ---------------------------------------------------------------- */
 @theme inline {
   --color-primary: var(--md-sys-color-primary);
@@ -53,48 +54,66 @@
 }
 
 @theme {
-  /* Fonts: Google Sans for UI and body, Google Sans Flex for display */
+  /* Fonts: Google Sans for UI and body, Google Sans Flex for display.
+     Flex is the Expressive typeface; ROND 100 = fully rounded terminals. */
   --font-sans: 'Google Sans Variable', 'Google Sans', system-ui, sans-serif;
   --font-display: 'Google Sans Flex Variable', 'Google Sans Flex', 'Google Sans Variable', system-ui, sans-serif;
+  --font-display--font-variation-settings: 'ROND' 100;
 
-  /* Shape scale */
+  /* Shape scale (Expressive adds the "increased" steps and 3xl) */
+  --radius-xs: 4px;
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
+  --radius-lg-plus: 20px;
   --radius-xl: 28px;
+  --radius-xl-plus: 32px;
   --radius-2xl: 48px;
+  --radius-3xl: 64px;
 
-  /* Motion */
-  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
-  --ease-emphasized-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
-  --ease-emphasized-accel: cubic-bezier(0.3, 0, 0.8, 0.15);
+  /* Motion: Expressive uses springs, not bezier curves.
+     Spatial springs (movement, size, shape) overshoot a little; effects
+     springs (color, opacity) never do. Generated as damped-spring step
+     responses, normalised to settle at the token's duration:
+       fast spatial 350ms, spatial 500ms, slow spatial 650ms,
+       fast effects 150ms, effects 200ms, slow effects 300ms */
+  --ease-spring-fast-spatial: linear(0, 0.0272, 0.0979, 0.1974, 0.3131, 0.435, 0.555, 0.6676, 0.7687, 0.856, 0.9285, 0.9862, 1.0299, 1.061, 1.0809, 1.0916, 1.0948, 1.0922, 1.0856, 1.0762, 1.0652, 1.0537, 1.0423, 1.0316, 1.022, 1.0137, 1.0068, 1.0014, 0.9972, 0.9942, 0.9923, 0.9913, 0.991, 0.9913, 0.9919, 0.9928, 1);
+  --ease-spring-spatial: linear(0, 0.0153, 0.0555, 0.1131, 0.1819, 0.2571, 0.3349, 0.4122, 0.487, 0.5578, 0.6234, 0.6833, 0.7372, 0.785, 0.827, 0.8632, 0.8943, 0.9205, 0.9423, 0.9603, 0.9749, 0.9864, 0.9954, 1.0023, 1.0073, 1.0109, 1.0132, 1.0145, 1.0151, 1.0151, 1.0146, 1.0139, 1.0129, 1.0118, 1.0106, 1.0095, 1);
+  --ease-spring-effects: linear(0, 0.0213, 0.0739, 0.1443, 0.2235, 0.305, 0.3849, 0.4606, 0.5305, 0.594, 0.6508, 0.7011, 0.7452, 0.7836, 0.8168, 0.8454, 0.8699, 0.8907, 0.9084, 0.9234, 0.9361, 0.9467, 0.9557, 0.9632, 0.9694, 0.9747, 0.979, 0.9826, 0.9857, 0.9882, 0.9902, 0.992, 0.9934, 0.9946, 0.9955, 0.9963, 1);
 
-  /* Type scale */
+  /* Type scale. Expressive leans on the emphasized (heavier) styles for
+     display and headlines. */
   --text-display: clamp(3rem, 9vw, 5.75rem);
-  --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.025em;
-  --text-display--font-weight: 450;
-  --text-headline: clamp(1.75rem, 4.5vw, 2.5rem);
-  --text-headline--line-height: 1.15;
-  --text-headline--letter-spacing: -0.01em;
-  --text-headline--font-weight: 450;
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 700;
+  --text-headline: clamp(1.875rem, 4.75vw, 2.75rem);
+  --text-headline--line-height: 1.12;
+  --text-headline--letter-spacing: -0.02em;
+  --text-headline--font-weight: 650;
   --text-title-lg: 1.375rem;
   --text-title-lg--line-height: 1.3;
-  --text-title-lg--font-weight: 500;
+  --text-title-lg--font-weight: 600;
   --text-body-lg: 1.125rem;
   --text-body-lg--line-height: 1.6;
   --text-label: 0.8125rem;
   --text-label--line-height: 1.2;
   --text-label--letter-spacing: 0.08em;
-  --text-label--font-weight: 600;
+  --text-label--font-weight: 650;
 
   /* Named animations */
-  --animate-blob-a: morph-a 16s ease-in-out infinite, spin-slow 90s linear infinite;
-  --animate-blob-b: morph-b 11s ease-in-out infinite, drift 9s ease-in-out infinite;
+  --ease-spring-slow-spatial: linear(0, 0.0112, 0.0412, 0.0847, 0.1378, 0.1969, 0.2593, 0.3228, 0.3856, 0.4465, 0.5046, 0.5593, 0.6102, 0.6572, 0.7002, 0.7393, 0.7746, 0.8063, 0.8346, 0.8598, 0.8821, 0.9017, 0.9189, 0.934, 0.947, 0.9583, 0.9679, 0.9761, 0.9831, 0.9889, 0.9937, 0.9975, 1.0006, 1.0029, 1.0046, 1.0058, 1);
+  --animate-morph-a: morph-a 28s linear infinite, spin-slow 90s linear infinite, breathe 7s ease-in-out infinite;
+  --animate-morph-c: morph-c 18s linear infinite, spin-slow 40s linear infinite reverse;
+  --animate-orbit: orbit 46s linear infinite;
+  --animate-orbit-rev: orbit-rev 46s linear infinite;
+  --animate-orbit-fast: orbit 30s linear infinite reverse;
+  --animate-orbit-fast-rev: orbit-rev 30s linear infinite reverse;
+  --animate-morph-b: morph-b 20s linear infinite, drift 9s ease-in-out infinite;
   --animate-float: float 6s ease-in-out -2s infinite;
   --animate-bob: bob 5s ease-in-out infinite;
-  --animate-indicator-in: indicator-in 400ms var(--ease-emphasized-decel) both;
+  --animate-indicator-in: indicator-in 500ms var(--ease-spring-spatial) both;
+  --animate-label-in: label-in 500ms var(--ease-spring-spatial) both;
 }
 
 :root {
@@ -133,15 +152,50 @@ body {
   flex: none;
 }
 
+/* Shape-morphing controls (buttons, chips, toggles): corners spring with a
+   little overshoot, colors and shadows settle without any. */
+@utility motion-shape {
+  transition:
+    border-radius 350ms var(--ease-spring-fast-spatial),
+    background-color 200ms var(--ease-spring-effects),
+    color 200ms var(--ease-spring-effects),
+    box-shadow 200ms var(--ease-spring-effects);
+}
+
+/* Cards: corners and lift on the default spatial spring. */
+@utility motion-card {
+  transition:
+    border-radius 500ms var(--ease-spring-spatial),
+    translate 500ms var(--ease-spring-spatial),
+    background-color 200ms var(--ease-spring-effects),
+    box-shadow 200ms var(--ease-spring-effects);
+}
+
+/* Expressive shapes. All share a vertex count, so they morph into each
+   other when the clip-path changes (use transition-[clip-path]). */
+@utility shape-circle { clip-path: var(--shape-circle); }
+@utility shape-squircle { clip-path: var(--shape-squircle); }
+@utility shape-square { clip-path: var(--shape-square); }
+@utility shape-diamond { clip-path: var(--shape-diamond); }
+@utility shape-triangle { clip-path: var(--shape-triangle); }
+@utility shape-pentagon { clip-path: var(--shape-pentagon); }
+@utility shape-oval { clip-path: var(--shape-oval); }
+@utility shape-cookie6 { clip-path: var(--shape-cookie6); }
+@utility shape-cookie { clip-path: var(--shape-cookie); }
+@utility shape-sunny { clip-path: var(--shape-sunny); }
+@utility shape-burst { clip-path: var(--shape-burst); }
+@utility shape-flower { clip-path: var(--shape-flower); }
+@utility shape-clover { clip-path: var(--shape-clover); }
+
 /* Entrance on load. Stagger with style="--i: n". */
 @utility enter {
-  animation: enter 700ms var(--ease-emphasized-decel) both;
+  animation: enter 700ms var(--ease-spring-spatial) both;
   animation-delay: calc(var(--i, 0) * 80ms);
 }
 
 /* Spring-ish scale-in for decorative shapes. Delay with style="--d: 300ms". */
 @utility pop {
-  animation: pop 900ms cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  animation: pop 700ms var(--ease-spring-fast-spatial) both;
   animation-delay: var(--d, 0ms);
 }
 
@@ -176,10 +230,10 @@ body {
   line-height: 1.7;
 
   & h2 {
-    @apply mt-6 font-display text-3xl leading-tight font-normal tracking-tight;
+    @apply mt-6 font-display text-3xl leading-tight font-semibold tracking-tight;
   }
   & h3 {
-    @apply mt-4 font-display text-xl font-medium;
+    @apply mt-4 font-display text-xl font-semibold;
   }
   & ul {
     @apply grid list-disc gap-2 ps-5;
@@ -234,7 +288,7 @@ body {
     background: currentColor;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 200ms var(--ease-standard);
+    transition: opacity 200ms var(--ease-spring-effects);
   }
   [data-ripple]:hover::before {
     opacity: 0.08;
@@ -250,7 +304,18 @@ body {
     background: currentColor;
     pointer-events: none;
     transform: scale(0);
-    animation: ripple 600ms var(--ease-standard) forwards;
+    animation: ripple 600ms cubic-bezier(0.2, 0, 0, 1) forwards;
+  }
+}
+
+/* Contact card: rises, scales up and settles from a wobbly shape into its
+   resting corners. Fill is `backwards` only, so the hover corner morph keeps
+   working once the card has landed. */
+@utility contact-reveal {
+  @supports (animation-timeline: view()) {
+    animation: contact-in linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 90%;
   }
 }
 
@@ -263,6 +328,14 @@ body {
   from { opacity: 0; transform: translateY(40px) scale(0.98); }
   to { opacity: 1; transform: none; }
 }
+@keyframes contact-in {
+  from {
+    opacity: 0;
+    transform: translateY(72px) scale(0.92);
+    border-radius: 140px 32px 140px 32px;
+  }
+  60% { opacity: 1; }
+}
 @keyframes bar-scroll {
   from { background: transparent; box-shadow: none; }
   to { background: var(--md-sys-color-surface-container); box-shadow: var(--shadow-elev-2); }
@@ -270,6 +343,10 @@ body {
 @keyframes indicator-in {
   from { transform: scaleX(0.4); opacity: 0; }
   to { transform: none; opacity: 1; }
+}
+@keyframes label-in {
+  from { grid-template-columns: 0fr; opacity: 0; }
+  to { grid-template-columns: 1fr; opacity: 1; }
 }
 @keyframes ripple {
   0% { transform: scale(0); opacity: 0.18; }
@@ -280,17 +357,35 @@ body {
   from { opacity: 0; transform: scale(0.55) rotate(-8deg); }
   to { opacity: 1; transform: none; }
 }
+/* Each shape is held for a beat, then springs into the next one. */
 @keyframes morph-a {
-  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
-  25% { border-radius: 40% 60% 54% 46% / 52% 44% 56% 48%; }
-  50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
-  75% { border-radius: 52% 48% 38% 62% / 42% 56% 44% 58%; }
+  0%, 10% { clip-path: var(--shape-cookie); animation-timing-function: var(--ease-spring-slow-spatial); }
+  20%, 30% { clip-path: var(--shape-sunny); animation-timing-function: var(--ease-spring-slow-spatial); }
+  40%, 50% { clip-path: var(--shape-flower); animation-timing-function: var(--ease-spring-slow-spatial); }
+  60%, 70% { clip-path: var(--shape-pentagon); animation-timing-function: var(--ease-spring-slow-spatial); }
+  80%, 90% { clip-path: var(--shape-burst); animation-timing-function: var(--ease-spring-slow-spatial); }
+  100% { clip-path: var(--shape-cookie); }
 }
 @keyframes morph-b {
-  0%, 100% { border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; }
-  33% { border-radius: 70% 30% 46% 54% / 30% 62% 38% 70%; }
-  66% { border-radius: 36% 64% 55% 45% / 58% 38% 62% 42%; }
+  0%, 12% { clip-path: var(--shape-clover); animation-timing-function: var(--ease-spring-spatial); }
+  25%, 37% { clip-path: var(--shape-circle); animation-timing-function: var(--ease-spring-spatial); }
+  50%, 62% { clip-path: var(--shape-diamond); animation-timing-function: var(--ease-spring-spatial); }
+  75%, 87% { clip-path: var(--shape-triangle); animation-timing-function: var(--ease-spring-spatial); }
+  100% { clip-path: var(--shape-clover); }
 }
+@keyframes morph-c {
+  0%, 15% { clip-path: var(--shape-sunny); animation-timing-function: var(--ease-spring-spatial); }
+  35%, 50% { clip-path: var(--shape-cookie6); animation-timing-function: var(--ease-spring-spatial); }
+  70%, 85% { clip-path: var(--shape-square); animation-timing-function: var(--ease-spring-spatial); }
+  100% { clip-path: var(--shape-sunny); }
+}
+/* A beat of squash on the big shape so each morph feels alive. */
+@keyframes breathe {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.04; }
+}
+@keyframes orbit { to { rotate: 360deg; } }
+@keyframes orbit-rev { to { rotate: -360deg; } }
 @keyframes drift {
   0%, 100% { translate: 0 0; rotate: 0deg; }
   33% { translate: -10px -14px; rotate: 6deg; }
@@ -309,7 +404,7 @@ body {
 /* Page transitions */
 ::view-transition-group(*) {
   animation-duration: 500ms;
-  animation-timing-function: var(--ease-emphasized);
+  animation-timing-function: var(--ease-spring-spatial);
 }
 
 @media (prefers-reduced-motion: reduce) {

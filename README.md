@@ -1,6 +1,6 @@
 # My website
 
-Personal site: Astro 7 + MDX + Tailwind CSS v4 + Material Design 3. Fonts: Google Sans (UI/body) and Google Sans Flex (display), self-hosted via Fontsource.
+Personal site: Astro 7 + MDX + Tailwind CSS v4 + Material 3 Expressive. Fonts: Google Sans (UI/body) and Google Sans Flex (display), self-hosted via Fontsource.
 
 ```bash
 npm install
@@ -27,8 +27,8 @@ src/
   layouts/     BaseLayout, PageLayout, ProjectLayout
   content/     portfolio/ (MDX, schema in src/content.config.ts)
   pages/       index, portfolio/index, portfolio/[...slug], 404
-  styles/      global.css (Tailwind @theme tokens + the few custom bits: ripple, scroll-driven, prose)
-  lib/         theme.ts (seed -> MD3 color roles, build time), projects.ts
+  styles/      global.css (Tailwind @theme tokens: springs, shapes, type + the few custom bits: ripple, scroll-driven, wavy progress, prose)
+  lib/         theme.ts (seed -> Expressive color roles, build time), shapes.ts (morphable shape clip-paths), button.ts (button sizes/shapes), projects.ts
   icons/       custom SVGs (logo, github); UI icons come from Material Symbols
   assets/      add images here (use `cover` in project frontmatter)
 ```

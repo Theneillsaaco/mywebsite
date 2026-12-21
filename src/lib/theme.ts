@@ -1,7 +1,8 @@
 // src/lib/theme.ts
-// Build-time Material 3 theme generator. Runs during `astro build`; ships zero JS.
+// Build-time Material 3 Expressive theme generator. Runs during `astro build`; ships zero JS.
 import {
     Hct,
+    SchemeExpressive,
     SchemeTonalSpot,
     MaterialDynamicColors,
     argbFromHex,
@@ -34,11 +35,23 @@ function declarations(scheme: DynamicScheme): string {
         .join('');
 }
 
-export function buildThemeCss(seedHex: string, contrast = 0): string {
-    const source = Hct.fromInt(argbFromHex(seedHex));
-    const light = declarations(new SchemeTonalSpot(source, false, contrast));
-    const dark = declarations(new SchemeTonalSpot(source, true, contrast));
-   
+// 'tonal' is the original blue-ish palette built straight from the seed.
+// 'expressive' is the playful variant: it puts its primary 240° around the hue
+// wheel, so the source is rotated back to keep the seed as the brand hue.
+const PRIMARY_FROM_SEED_ROTATION = 120;
+
+export type PaletteScheme = 'tonal' | 'expressive';
+
+export function buildThemeCss(seedHex: string, scheme: PaletteScheme = 'tonal', contrast = 0): string {
+    const seed = Hct.fromInt(argbFromHex(seedHex));
+    const expressive = scheme === 'expressive';
+    const source = expressive
+        ? Hct.from((seed.hue + PRIMARY_FROM_SEED_ROTATION) % 360, seed.chroma, seed.tone)
+        : seed;
+    const Scheme = expressive ? SchemeExpressive : SchemeTonalSpot;
+    const light = declarations(new Scheme(source, false, contrast));
+    const dark = declarations(new Scheme(source, true, contrast));
+
     return [
         `:root{color-scheme:light dark;${light}}`,
         `@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){${dark}}}`,

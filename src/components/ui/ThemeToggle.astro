@@ -7,7 +7,7 @@ import { Icon } from "astro-icon/components"
     aria-label="Toggle light and dark theme"
     data-ripple
     data-theme-toggle
-    class="grid size-10 cursor-pointer place-items-center rounded-full text-2xl text-on-surface-variant transition-transform duration-400 ease-emphasized active:scale-90 active:rotate-40"
+    class="motion-shape grid size-10 cursor-pointer place-items-center rounded-(--r) bg-surface-container-high text-2xl text-on-surface-variant [--r:20px] hover:[--r:12px] active:[--r:8px]"
 >
     <Icon name="material-symbols:dark-mode-rounded" class="size-[1em] in-data-[theme=dark]:hidden" aria-hidden="true" />
     <Icon name="material-symbols:light-mode-rounded" class="hidden size-[1em] in-data-[theme=dark]:block" aria-hidden="true" />
