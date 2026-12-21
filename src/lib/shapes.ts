@@ -3,7 +3,7 @@
 // Every shape has the same number of vertices, so the browser can morph any
 // shape into any other with a plain `transition: clip-path` / keyframes.
 
-const POINTS = 96;
+const POINTS = 288;
 
 type Radius = (theta: number) => number;
 
@@ -57,7 +57,7 @@ function polygon(radius: Radius): string {
     const pts = raw.map(([t, r]) => {
         const x = 50 + (50 * r * Math.cos(t)) / max;
         const y = 50 + (50 * r * Math.sin(t)) / max;
-        return `${x.toFixed(2)}% ${y.toFixed(2)}%`;
+        return `${+x.toFixed(2)}% ${+y.toFixed(2)}%`;
     });
 
     return `polygon(${pts.join(',')})`;
