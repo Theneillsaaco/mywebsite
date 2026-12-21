@@ -18,7 +18,7 @@ const { title, summary, tags } = project.data;
     data-tags={tags.join('|')}
     data-ripple
     style={`--i:${index % 3}`}
-    class="group/card reveal grid content-start gap-4 rounded-xl bg-surface-container-low p-3 pb-5 text-on-surface no-underline transition-[border-radius,background-color,box-shadow,translate] duration-500 ease-emphasized hover:-translate-y-1 hover:rounded-[40px_20px_40px_20px] hover:bg-surface-container hover:shadow-elev-2"
+    class="group/card reveal grid content-start gap-4 rounded-xl bg-surface-container-low p-3 pb-5 text-on-surface no-underline transition-[border-radius,background-color,box-shadow,translate] duration-500 ease-emphasized md:hover:-translate-y-1 hover:rounded-[40px_20px_40px_20px] hover:bg-surface-container hover:shadow-elev-2"
 >
     <ProjectCover project={project} />
     <div class="grid gap-2 px-2">

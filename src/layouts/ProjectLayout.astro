@@ -15,7 +15,7 @@ const { title, summary, stack, repo, demo } = project.data;
 ---
 
 <PageLayout title={title} description={summary}>
-    <article class="page-container grid gap-6 pt-4 pb-14 md:pb-28">
+    <article class="page-container grid grid-cols-[minmax(0,1fr)] gap-6 pt-4 pb-14 md:pb-28">
         <Button
             href={url('/portfolio')}
             variant="text"
@@ -25,11 +25,11 @@ const { title, summary, stack, repo, demo } = project.data;
             All projects
         </Button>
 
-        <header class="grid gap-8">
+        <header class="grid grid-cols-[minmax(0,1fr)] gap-8">
             <ProjectCover project={project} large />
 
             <div class="enter grid max-w-176 gap-4">
-                <h1 class="font-display text-headline">
+                <h1 class="font-display text-headline wrap-anywhere">
                     {title}
                 </h1>
 

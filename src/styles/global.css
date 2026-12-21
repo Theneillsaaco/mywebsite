@@ -111,6 +111,12 @@
   }
 }
 
+/* Never allow sideways scroll (hover transforms, decorative shapes) */
+html,
+body {
+  overflow-x: clip;
+}
+
 /* Filtered-out cards must beat any display utility */
 [hidden] {
   display: none !important;
@@ -162,8 +168,10 @@
 /* Long-form MDX content */
 @utility prose-md3 {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.1em;
   max-inline-size: 44rem;
+  overflow-wrap: anywhere;
   font-size: 1.0625rem;
   line-height: 1.7;
 
@@ -196,6 +204,15 @@
   }
   & blockquote {
     @apply border-s-[3px] border-primary py-1 ps-5 text-on-surface-variant;
+  }
+  & img,
+  & video,
+  & svg {
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+  & table {
+    @apply block max-w-full overflow-x-auto;
   }
   & img {
     @apply rounded-xl;
