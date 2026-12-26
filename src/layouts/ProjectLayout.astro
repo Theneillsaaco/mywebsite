@@ -1,11 +1,11 @@
 ---
-import { url } from '../lib/url';
+import { url } from '@/lib/url';
 import PageLayout from "./PageLayout.astro";
-import ProjectCover from '../components/portfolio/ProjectCover.astro';
-import Button from '../components/ui/Button.astro';
-import Chip from '../components/ui/Chip.astro';
-import type { Project } from '../lib/projects';
-import { profile } from '../data/profile';
+import ProjectCover from '@/components/portfolio/ProjectCover.astro';
+import Button from '@/components/ui/Button.astro';
+import Chip from '@/components/ui/Chip.astro';
+import type { Project } from '@/lib/projects';
+import { profile } from '@/data/profile';
 
 interface Props {
     project: Project;

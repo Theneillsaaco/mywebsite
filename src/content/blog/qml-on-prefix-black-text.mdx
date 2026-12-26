@@ -1,0 +1,94 @@
+---
+title: A QML property named onSurface is read as a signal handler, and it turned my dark mode black
+summary: Material 3 calls its content colours onSurface, onPrimary and so on. Copied into QML next to surface and primary, most of them silently stayed black.
+date: 2026-12-26
+icon: dark-mode
+tone: primary
+tags: [Qt, QML, Material 3, Kyuto]
+draft: false
+---
+
+import ColorCompare from '@/components/blog/ColorCompare.astro';
+import Warning from '@/components/Warning.astro';
+
+Kyuto is a desktop music player I'm building with Qt Bridge for C# and a custom Material 3 UI in QML, with Claude as a coding assistant. The colour scheme is generated in F#, ported from the solver in [Sung](https://github.com/yappologistic/Sung), and reaches QML as a JSON object of hex values.
+
+From the day the theme landed, the default colours looked odd. I assumed a different seed or a small tweak would fix it and moved on to lyrics and video. A few features later, dark mode was plainly broken: black text and black icons on dark surfaces.
+
+<ColorCompare />
+
+Nothing crashed and nothing showed up in the log.
+
+## Finding it
+
+It didn't fall on the first try: a first round of changes left dark mode just as bad. What worked was sending Claude a screenshot and having it measure instead of guess:
+
+1. **Sample the pixels.** Every piece of text and every icon was `#010101`. Backgrounds and the accent colour were correct, so the palette was arriving.
+2. **Isolate the property.** In a small PySide6 test, the same value read `#000000` through a property called `onSurface` and `#e0e3e8` through one called `inkSurface`.
+
+The palette was never the problem. The names were.
+
+## The cause
+
+This is the shape of `Theme.qml`, reduced to what matters:
+
+```qml
+QtObject {
+    function role(name, fallback) { /* value from the JSON, or the fallback */ }
+
+    readonly property color surface: role("surface", "#fdf7ff")
+    readonly property color onSurface: role("onSurface", "#1d1b20")  // black
+}
+```
+
+QML reserves `on<Name>: ...` for signal handlers, like `onClicked`. With a sibling called `surface`, the line `onSurface: role(...)` is taken as a handler for it. The expression is stored as handler code instead of being bound to the property, so the property keeps the default value of a `color`: black.
+
+That also explains why it looked like a palette problem. In light mode, black text on a light surface passes for normal. Only coloured buttons looked wrong, because their `onPrimary` text was black too.
+
+## When it happens
+
+A minimal case behaves the same on Qt 6.8.3, 6.10.3, 6.11.3 and 6.12.1, so this isn't a regression in a recent release.
+
+| Declaration | Result |
+| --- | --- |
+| `onSurface: role(...)` next to `surface` | black |
+| `onPrimary: "#381e72"` (plain literal) | works |
+| `onSomething: role(...)` with no `something` around | works |
+| `inkSurface: role(...)` | works |
+
+The last two rows are why it is easy to miss. My theme had 17 `on*` roles and only 14 were broken: the three `on...FixedVariant` ones had no matching base property, so they worked.
+
+<Warning title="qmllint already knew" icon="material-symbols:search-rounded">
+`qmllint` from Qt 6.12 reports each of these as `signal-handler-name-clash`. The one from 6.8 stayed quiet on the same file.
+</Warning>
+
+```text
+Warning: Property "onSurface" is interpreted as a signal handler for
+property "surface", use a different name. [signal-handler-name-clash]
+```
+
+## The fix
+
+Rename the QML properties to `ink*` and leave the JSON keys alone, so the F# side doesn't change:
+
+```qml
+readonly property color inkSurface: role("onSurface", "#1d1b20")
+readonly property color inkPrimary: role("onPrimary", "#ffffff")
+```
+
+Then update every reference. The script only touches member accesses (`.onSurface`) and declarations, never the quoted JSON keys or real handlers:
+
+```bash
+roles='Background|Error|ErrorContainer|Primary|PrimaryContainer|PrimaryFixed|PrimaryFixedVariant|Secondary|SecondaryContainer|SecondaryFixed|SecondaryFixedVariant|Surface|SurfaceVariant|Tertiary|TertiaryContainer|TertiaryFixed|TertiaryFixedVariant'
+
+find src -name '*.qml' -exec sed -i -E \
+    -e "s/\.on($roles)\b/.ink\1/g" \
+    -e "s/(property color )on($roles):/\1ink\2:/g" {} +
+```
+
+## Takeaways
+
+- If backgrounds are right and only the `on*` colours are wrong, suspect the name before the palette.
+- Don't copy Material 3 role names into QML unchanged. Use a prefix that can't read as a handler (`ink`, `content`, `fg`).
+- Run `qmllint` and read the warnings, not only the syntax errors.
+- When a UI "looks odd", sample the actual pixels. It turns a matter of taste into a number you can trace.

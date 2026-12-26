@@ -1,9 +1,9 @@
 ---
-import { url } from '../../lib/url';
-import Button from '../ui/Button.astro';
-import SectionHead from '../ui/SectionHead.astro';
-import ProjectCard from '../portfolio/ProjectCard.astro';
-import { getFeaturedProjects } from '../../lib/projects';
+import { url } from '@/lib/url';
+import Button from '@/components/ui/Button.astro';
+import SectionHead from '@/components/ui/SectionHead.astro';
+import ProjectCard from '@/components/portfolio/ProjectCard.astro';
+import { getFeaturedProjects } from '@/lib/projects';
 
 const projects = await getFeaturedProjects();
 ---

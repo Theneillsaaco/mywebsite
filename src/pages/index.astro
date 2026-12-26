@@ -1,13 +1,13 @@
 ---
-import PageLayout from "../layouts/PageLayout.astro";
-import Hero from "../components/sections/Hero.astro";
-import About from "../components/sections/About.astro";
-import Stack from '../components/sections/Stack.astro';
-import FeaturedProjects from '../components/sections/FeaturedProjects.astro';
-import LatestPosts from '../components/sections/LatestPosts.astro';
-import Contact from '../components/sections/Contact.astro';
-import { profile } from '../data/profile';
-import { url } from '../lib/url';
+import PageLayout from "@/layouts/PageLayout.astro";
+import Hero from "@/components/sections/Hero.astro";
+import About from "@/components/sections/About.astro";
+import Stack from '@/components/sections/Stack.astro';
+import FeaturedProjects from '@/components/sections/FeaturedProjects.astro';
+import LatestPosts from '@/components/sections/LatestPosts.astro';
+import Contact from '@/components/sections/Contact.astro';
+import { profile } from '@/data/profile';
+import { url } from '@/lib/url';
 
 const home = Astro.site ? new URL(url('/'), Astro.site).href : undefined;
 

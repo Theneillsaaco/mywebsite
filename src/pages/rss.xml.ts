@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
-import { profile } from '../data/profile';
-import { getPosts } from '../lib/posts';
-import { url } from '../lib/url';
+import { profile } from '@/data/profile';
+import { getPosts } from '@/lib/posts';
+import { url } from '@/lib/url';
 
 const entities: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;' };
 const escape = (s: string) => s.replace(/[&<>]/g, (c) => entities[c]);

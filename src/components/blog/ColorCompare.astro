@@ -1,0 +1,24 @@
+---
+// What the same content colour looked like on the dark surface, before and after the rename.
+const samples = [
+    { name: 'onSurface', value: '#000000' },
+    { name: 'inkSurface', value: '#e0e3e8' },
+];
+---
+
+<figure class="not-prose grid gap-3">
+    <div class="grid gap-3 sm:grid-cols-2">
+        {samples.map(s => (
+            <div class="grid gap-3 rounded-xl bg-[#101418] p-5 ring-1 ring-outline-variant" style={{ color: s.value }}>
+                <p class="font-display text-title-lg">Quick picks</p>
+                <p class="text-sm">Text and icons drawn with the theme role</p>
+                <span class="w-fit rounded-sm bg-white px-2 py-1 font-mono text-xs text-black">
+                    {s.name}: {s.value}
+                </span>
+            </div>
+        ))}
+    </div>
+    <figcaption class="text-sm text-on-surface-variant">
+        Same dark surface. Left: the role never received its value. Right: it did.
+    </figcaption>
+</figure>

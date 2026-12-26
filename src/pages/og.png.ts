@@ -4,10 +4,10 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import opentype from 'opentype.js';
 import sharp from 'sharp';
-import { profile } from '../data/profile';
-import { seedColor, paletteScheme } from '../data/theme';
-import { logoBadge } from '../lib/logo';
-import { themeColors } from '../lib/theme';
+import { profile } from '@/data/profile';
+import { seedColor, paletteScheme } from '@/data/theme';
+import { logoBadge } from '@/lib/logo';
+import { themeColors } from '@/lib/theme';
 
 // Text is drawn as paths, so the build machine doesn't need the font installed.
 async function loadFont(weight: 400 | 500 | 700) {

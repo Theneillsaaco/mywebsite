@@ -1,7 +1,7 @@
 ---
-import { url, stripBase } from '../../lib/url';
+import { url, stripBase } from '@/lib/url';
 import { Icon } from 'astro-icon/components';
-import { nav } from '../../data/profile';
+import { nav } from '@/data/profile';
 
 const path = stripBase(Astro.url.pathname);
 const isActive = (href: string) => {

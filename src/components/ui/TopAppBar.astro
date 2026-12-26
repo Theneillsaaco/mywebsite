@@ -1,8 +1,8 @@
 ---
-import { url, stripBase } from '../../lib/url';
+import { url, stripBase } from '@/lib/url';
 import ThemeToggle from './ThemeToggle.astro';
 import Logo from './Logo.astro';
-import { nav, profile } from '../../data/profile';
+import { nav, profile } from '@/data/profile';
 
 const path = stripBase(Astro.url.pathname);
 const isActive = (href: string) => {

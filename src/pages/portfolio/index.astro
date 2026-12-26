@@ -1,9 +1,9 @@
 ---
-import PageLayout from '../../layouts/PageLayout.astro';
-import SectionHead from '../../components/ui/SectionHead.astro';
-import ProjectCard from '../../components/portfolio/ProjectCard.astro';
-import TagFilter from '../../components/portfolio/TagFilter.astro';
-import { getProjects, collectTags } from '../../lib/projects';
+import PageLayout from '@/layouts/PageLayout.astro';
+import SectionHead from '@/components/ui/SectionHead.astro';
+import ProjectCard from '@/components/portfolio/ProjectCard.astro';
+import TagFilter from '@/components/portfolio/TagFilter.astro';
+import { getProjects, collectTags } from '@/lib/projects';
 
 const projects = await getProjects();
 const tags = collectTags(projects);

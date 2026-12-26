@@ -1,9 +1,9 @@
 ---
-import { url } from '../../lib/url';
-import Button from '../ui/Button.astro';
-import SectionHead from '../ui/SectionHead.astro';
-import PostCard from '../blog/PostCard.astro';
-import { getPosts } from '../../lib/posts';
+import { url } from '@/lib/url';
+import Button from '@/components/ui/Button.astro';
+import SectionHead from '@/components/ui/SectionHead.astro';
+import PostCard from '@/components/blog/ui/PostCard.astro';
+import { getPosts } from '@/lib/posts';
 
 const posts = (await getPosts()).slice(0, 3);
 ---

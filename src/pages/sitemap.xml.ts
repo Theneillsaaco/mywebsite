@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
-import { getProjects } from '../lib/projects';
-import { getPosts } from '../lib/posts';
-import { url } from '../lib/url';
+import { getProjects } from '@/lib/projects';
+import { getPosts } from '@/lib/posts';
+import { url } from '@/lib/url';
 
 // New projects and posts are picked up automatically. Add new static pages to this list.
 export const GET: APIRoute = async ({ site }) => {

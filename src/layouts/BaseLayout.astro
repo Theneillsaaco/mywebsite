@@ -1,13 +1,13 @@
 ---
-import { url } from '../lib/url';
+import { url } from '@/lib/url';
 import { ClientRouter } from 'astro:transitions';
 import '@fontsource-variable/google-sans';
 import '@fontsource-variable/google-sans-flex/full.css';
-import '../styles/global.css';
-import { buildThemeCss } from '../lib/theme';
-import { buildShapesCss } from '../lib/shapes';
-import { seedColor, paletteScheme } from '../data/theme';
-import { profile } from '../data/profile';
+import '@/styles/global.css';
+import { buildThemeCss } from '@/lib/theme';
+import { buildShapesCss } from '@/lib/shapes';
+import { seedColor, paletteScheme } from '@/data/theme';
+import { profile } from '@/data/profile';
 
 interface Props {
     title?: string;
@@ -109,8 +109,8 @@ const ogImageAlt = `${profile.name}, ${profile.role}`;
         <slot />
 
         <script>
-            import '../scripts/ripple';
-            import '../scripts/wave';
+            import '@/scripts/ripple';
+            import '@/scripts/wave';
         </script>
     </body>
 </html>

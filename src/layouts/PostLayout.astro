@@ -1,12 +1,12 @@
 ---
 import { Image } from 'astro:assets';
-import { url } from '../lib/url';
+import { url } from '@/lib/url';
 import PageLayout from './PageLayout.astro';
-import Button from '../components/ui/Button.astro';
-import Chip from '../components/ui/Chip.astro';
-import PostMeta from '../components/blog/PostMeta.astro';
-import type { Post } from '../lib/posts';
-import { profile } from '../data/profile';
+import Button from '@/components/ui/Button.astro';
+import Chip from '@/components/ui/Chip.astro';
+import PostMeta from '@/components/blog/ui/PostMeta.astro';
+import type { Post } from '@/lib/posts';
+import { profile } from '@/data/profile';
 
 interface Props {
     post: Post;
