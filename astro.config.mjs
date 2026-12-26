@@ -14,6 +14,10 @@ export default defineConfig({
     ...(base && { base }),
     integrations: [icon(), mdx()],
     prefetch: { prefetchAll: true },
+    // Both palettes ship as CSS variables; global.css picks one from data-theme.
+    markdown: {
+        shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: false },
+    },
     
     vite: {
         plugins: [tailwindcss()],

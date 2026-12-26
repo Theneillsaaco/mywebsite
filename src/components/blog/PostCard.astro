@@ -1,0 +1,62 @@
+---
+import { Icon } from 'astro-icon/components';
+import { url } from '../../lib/url';
+import Chip from '../ui/Chip.astro';
+import PostMeta from './PostMeta.astro';
+import type { Post } from '../../lib/posts';
+
+interface Props {
+    post: Post;
+    as?: 'h2' | 'h3';
+}
+
+const { post, as: Tag = 'h2' } = Astro.props;
+const { title, summary, tags, icon, tone } = post.data;
+
+const tones = {
+    primary: 'bg-primary-container text-on-primary-container',
+    secondary: 'bg-secondary-container text-on-secondary-container',
+    tertiary: 'bg-tertiary-container text-on-tertiary-container',
+};
+---
+
+<a
+    href={url(`/blog/${post.id}`)}
+    data-tags={tags.join('|')}
+    data-ripple
+    class="group/card reveal motion-card flex items-start gap-5 rounded-xl-plus bg-surface-container-low p-5 text-on-surface no-underline hover:rounded-[48px_20px_48px_20px] hover:bg-surface-container hover:shadow-elev-2 md:gap-6 md:p-6"
+>
+    <span
+        class:list={[
+            'hidden size-20 flex-none place-items-center shape-cookie transition-[clip-path,rotate] duration-500 ease-spring-spatial sm:grid md:group-hover/card:rotate-6 md:group-hover/card:shape-flower',
+            tones[tone],
+        ]}
+        aria-hidden="true"
+    >
+        <Icon name={`material-symbols:${icon}-rounded`} class="size-9" />
+    </span>
+
+    <div class="grid min-w-0 gap-2">
+        <PostMeta post={post} />
+
+        <Tag class="font-display text-title-lg wrap-anywhere">
+            {title}
+        </Tag>
+
+        <p class="line-clamp-3 text-[0.9375rem] text-on-surface-variant">
+            {summary}
+        </p>
+
+        {
+            tags.length > 0 && (
+                <ul class="mt-1 flex flex-wrap gap-1.5">
+                    {tags.map(t => (
+                        <li>
+                            <Chip size="sm">{t}</Chip>
+                        </li>
+                    ))}
+                </ul>
+            )
+        }
+    </div>
+</a>

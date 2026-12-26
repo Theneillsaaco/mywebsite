@@ -28,4 +28,22 @@ const portfolio = defineCollection({
         })
 });
 
-export const collections = { portfolio };
+const blog = defineCollection({
+    loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/blog" }),
+    schema: ({ image }) =>
+        z.object({
+            title: z.string(),
+            summary: z.string(),
+            date: z.coerce.date(),
+            updated: z.coerce.date().optional(),
+            icon: z.string().default('article'),
+            tone: z.enum(['primary', 'secondary', 'tertiary']).default('primary'),
+            cover: image().optional(),
+            coverAlt: z.string().default(''),
+            tags: z.array(z.string()).default([]),
+            // Drafts show up in `dev` but are left out of the build.
+            draft: z.boolean().default(false),
+        })
+});
+
+export const collections = { portfolio, blog };

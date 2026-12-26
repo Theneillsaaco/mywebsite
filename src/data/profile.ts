@@ -32,5 +32,6 @@ export const stack = [
 export const nav = [
   { href: '/', label: 'Home', icon: 'home' },
   { href: '/portfolio', label: 'Portfolio', icon: 'work' },
+  { href: '/blog', label: 'Blog', icon: 'article' },
   { href: '/#contact', label: 'Contact', icon: 'mail' },
 ] as const;

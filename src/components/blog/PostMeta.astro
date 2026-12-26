@@ -1,0 +1,25 @@
+---
+import { formatDate, readingTime, type Post } from '../../lib/posts';
+
+interface Props {
+    post: Post;
+}
+
+const { post } = Astro.props;
+const { date, updated, draft } = post.data;
+---
+
+<p class="flex flex-wrap items-center gap-x-2 text-sm text-on-surface-variant">
+    {draft && <span class="font-semibold text-error">Draft</span>}
+    <time datetime={date.toISOString()}>{formatDate(date)}</time>
+    <span aria-hidden="true">·</span>
+    <span>{readingTime(post)}</span>
+    {
+        updated && (
+            <>
+                <span aria-hidden="true">·</span>
+                <span>Updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time></span>
+            </>
+        )
+    }
+</p>

@@ -1,0 +1,110 @@
+---
+import { Image } from 'astro:assets';
+import { url } from '../lib/url';
+import PageLayout from './PageLayout.astro';
+import Button from '../components/ui/Button.astro';
+import Chip from '../components/ui/Chip.astro';
+import PostMeta from '../components/blog/PostMeta.astro';
+import type { Post } from '../lib/posts';
+import { profile } from '../data/profile';
+
+interface Props {
+    post: Post;
+    newer?: Post;
+    older?: Post;
+}
+
+const { post, newer, older } = Astro.props;
+const { title, summary, date, updated, tags, cover, coverAlt } = post.data;
+
+const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: title,
+    description: summary,
+    keywords: tags.join(', '),
+    datePublished: date.toISOString(),
+    dateModified: (updated ?? date).toISOString(),
+    author: { '@type': 'Person', name: profile.name, url: profile.github },
+    ...(Astro.site && { image: new URL(cover?.src ?? url('/og.png'), Astro.site).href }),
+    ...(Astro.site && { url: new URL(Astro.url.pathname, Astro.site).href }),
+};
+
+const siblings = [
+    { post: newer, label: 'Newer', class: '' },
+    { post: older, label: 'Older', class: 'sm:col-start-2 sm:text-end' },
+];
+---
+
+<PageLayout title={title} description={summary} type="article" jsonLd={jsonLd}>
+    <article class="mx-auto grid w-[min(44rem,100%-2*var(--gutter))] grid-cols-[minmax(0,1fr)] gap-8 pt-4 pb-14 md:pb-28">
+        <Button
+            href={url('/blog')}
+            variant="text"
+            icon="material-symbols:arrow-back-rounded"
+            class="justify-self-start"
+        >
+            All posts
+        </Button>
+
+        <header class="enter grid grid-cols-[minmax(0,1fr)] gap-4">
+            <PostMeta post={post} />
+
+            <h1 class="font-display text-headline wrap-anywhere">
+                {title}
+            </h1>
+
+            <p class="text-body-lg text-on-surface-variant">
+                {summary}
+            </p>
+
+            {
+                tags.length > 0 && (
+                    <ul class="flex flex-wrap gap-2">
+                        {tags.map(t => (
+                            <li>
+                                <Chip tonal>{t}</Chip>
+                            </li>
+                        ))}
+                    </ul>
+                )
+            }
+            {
+                cover && (
+                    <Image
+                        src={cover}
+                        alt={coverAlt}
+                        widths={[400, 704, 1056, 1408]}
+                        sizes="(min-width: 768px) 704px, 100vw"
+                        priority
+                        class="mt-2 h-auto w-full rounded-xl-plus"
+                    />
+                )
+            }
+        </header>
+
+        <div class="prose-md3">
+            <slot />
+        </div>
+
+        {
+            (newer || older) && (
+                <nav class="mt-6 grid gap-4 sm:grid-cols-2" aria-label="More posts">
+                    {siblings.map(s => s.post && (
+                        <a
+                            href={url(`/blog/${s.post.id}`)}
+                            data-ripple
+                            class:list={[
+                                'motion-card grid content-start gap-1 rounded-xl bg-surface-container-low p-5 text-on-surface no-underline hover:bg-surface-container',
+                                s.class,
+                            ]}
+                        >
+                            <span class="text-sm text-on-surface-variant">{s.label}</span>
+                            <span class="font-display text-lg font-semibold wrap-anywhere">{s.post.data.title}</span>
+                        </a>
+                    ))}
+                </nav>
+            )
+        }
+    </article>
+</PageLayout>

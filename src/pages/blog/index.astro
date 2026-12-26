@@ -1,0 +1,46 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import SectionHead from '../../components/ui/SectionHead.astro';
+import Button from '../../components/ui/Button.astro';
+import PostCard from '../../components/blog/PostCard.astro';
+import TagFilter from '../../components/portfolio/TagFilter.astro';
+import { collectTags } from '../../lib/projects';
+import { getPosts } from '../../lib/posts';
+import { url } from '../../lib/url';
+
+const posts = await getPosts();
+const tags = collectTags(posts);
+---
+
+<PageLayout title="Blog" description="My personal blog: problems I ran into, how I solved them, what I found along the way, and some parts of my life.">
+    <section class="page-container grid grid-cols-[minmax(0,1fr)] gap-6 pt-4 pb-14 md:pb-28">
+        <div class="enter flex flex-wrap items-end justify-between gap-4">
+            <SectionHead label="Blog" title="My personal blog" as="h1">
+                <p class="text-body-lg text-on-surface-variant">
+                    Problems I ran into, how I solved them, what I found along the way, and some parts of my life.
+                </p>
+            </SectionHead>
+            <Button href={url('/rss.xml')} variant="tonal" icon="material-symbols:rss-feed-rounded" data-astro-reload>RSS</Button>
+        </div>
+
+        {
+            tags.length > 1 && (
+                <div class="enter" style="--i: 1">
+                    <TagFilter tags={tags} label="Filter posts by tag" />
+                </div>
+            )
+        }
+
+        {
+            posts.length > 0 ? (
+                <div class="mt-2 grid gap-4">
+                    {posts.map(p => <PostCard post={p} />)}
+                </div>
+            ) : (
+                <p class="enter rounded-xl-plus bg-surface-container-low p-8 text-body-lg text-on-surface-variant" style="--i: 1">
+                    The first post is on its way.
+                </p>
+            )
+        }
+    </section>
+</PageLayout>

@@ -4,15 +4,16 @@ import { buttonClasses } from '../../lib/button';
 
 interface Props {
   tags: string[];
+  label?: string;
 }
 
-const { tags } = Astro.props;
+const { tags, label = 'Filter projects by tag' } = Astro.props;
 // Expressive toggle buttons: round when off, they morph to a square shape when selected.
 const chip = buttonClasses({ variant: 'toggle', size: 'sm' });
 const check = "h-[1.25em] w-0 opacity-0 transition-[width,opacity,margin] duration-350 ease-spring-fast-spatial group-aria-pressed/btn:me-2 group-aria-pressed/btn:w-[1.25em] group-aria-pressed/btn:opacity-100";
 ---
 
-<div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by tag">
+<div class="flex flex-wrap gap-2" role="group" aria-label={label}>
     <button type="button" class:list={chip} data-filter="all" aria-pressed="true" data-ripple>
         <Icon name="material-symbols:check-rounded" class={check} aria-hidden="true" />
         All

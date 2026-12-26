@@ -238,7 +238,10 @@ body {
   & ul {
     @apply grid list-disc gap-2 ps-5;
   }
-  & ul li::marker {
+  & ol {
+    @apply grid list-decimal gap-2 ps-6;
+  }
+  & li::marker {
     color: var(--md-sys-color-primary);
   }
   & strong {
@@ -256,6 +259,14 @@ body {
   & pre code {
     @apply bg-transparent p-0;
   }
+  & .astro-code,
+  & .astro-code span {
+    color: var(--shiki-light);
+  }
+  [data-theme='dark'] & .astro-code,
+  [data-theme='dark'] & .astro-code span {
+    color: var(--shiki-dark);
+  }
   & blockquote {
     @apply border-s-[3px] border-primary py-1 ps-5 text-on-surface-variant;
   }
@@ -267,6 +278,10 @@ body {
   }
   & table {
     @apply block max-w-full overflow-x-auto;
+  }
+  & th,
+  & td {
+    @apply border-b border-outline-variant px-4 py-2 text-start;
   }
   & img {
     @apply rounded-xl;

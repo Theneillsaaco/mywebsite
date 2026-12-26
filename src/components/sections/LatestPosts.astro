@@ -1,0 +1,26 @@
+---
+import { url } from '../../lib/url';
+import Button from '../ui/Button.astro';
+import SectionHead from '../ui/SectionHead.astro';
+import PostCard from '../blog/PostCard.astro';
+import { getPosts } from '../../lib/posts';
+
+const posts = (await getPosts()).slice(0, 3);
+---
+
+{
+    posts.length > 0 && (
+        <section id="blog" class="py-14 md:py-24 lg:py-28">
+            <div class="page-container">
+                <div class="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-12">
+                    <SectionHead label="Blog" title="Latest posts" class="reveal" />
+                    <Button href={url('/blog')} variant="tonal" trailing="material-symbols:arrow-forward-rounded">All posts</Button>
+                </div>
+
+                <div class="grid gap-4">
+                    {posts.map(p => <PostCard post={p} as="h3" />)}
+                </div>
+            </div>
+        </section>
+    )
+}
