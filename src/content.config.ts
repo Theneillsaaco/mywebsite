@@ -16,6 +16,10 @@ const portfolio = defineCollection({
             icon: z.string().default('code'),
             tone: z.enum(['primary', 'secondary', 'tertiary']).default('primary'),
             cover: image().optional(),
+            // Part of the image to keep when the cover crops it.
+            coverPosition: z.string().default('center'), // CSS object-position: "top", "30% 70%"...
+            // Replaces the icon in the middle of the cover. Any aspect ratio.
+            logo: image().optional(),
             tags: z.array(z.string()).default([]),
             stack: z.array(z.string()).default([]),
             repo: z.url().optional(),

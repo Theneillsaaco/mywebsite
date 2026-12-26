@@ -4,6 +4,7 @@ summary: A native YouTube Music desktop player with a custom Material 3 interfac
 order: 2
 icon: library-music
 tone: secondary
+logo: ../../assets/images/kyuto.svg
 tags: [C#, F#, .NET, Qt, QML, Desktop]
 stack: [.NET 11, C# 15, F# 11, Qt 6, QML, Qt Bridge for C#, libmpv, SQLite, NixOS]
 featured: true

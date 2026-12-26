@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import type { Project } from '../../lib/projects';
 
@@ -8,7 +9,7 @@ interface Props {
 }
 
 const { project, large = false } = Astro.props;
-const { icon, tone } = project.data;
+const { icon, tone, cover, coverPosition, logo } = project.data;
 
 // Each project gets its own arrangement of decorative objects, derived from its
 // id, so covers stop looking identical. Same id -> same layout on every build.
@@ -69,35 +70,61 @@ const tones = {
 <div
     class:list={[
         'relative grid place-items-center overflow-hidden',
-        large ? 'aspect-[21/9] rounded-2xl' : 'aspect-[16/10] rounded-lg-plus',
+        large ? 'aspect-21/9 rounded-2xl' : 'aspect-16/10 rounded-lg-plus',
         tones[tone],
     ]}
     transition:name={`cover-${project.id}`}
     aria-hidden="true"
 >
     {
-        objects.map(o => (
-            <span
-                class:list={[
-                    'absolute block bg-current [rotate:var(--r)] transition-[clip-path,rotate] duration-700 ease-spring-spatial md:group-hover/card:[rotate:calc(var(--r)+var(--spin))]',
-                    o.kind === 'ring' && 'bg-transparent ring-[3px] ring-current ring-inset rounded-full',
-                    o.kind === 'dot' && 'rounded-full',
-                    o.kind === 'pill' && 'rounded-full',
-                    o.kind === 'shape' && '[clip-path:var(--from)] md:group-hover/card:[clip-path:var(--to)]',
-                ]}
-                style={`left:${o.x.toFixed(1)}%;top:${o.y.toFixed(1)}%;width:${o.size.toFixed(1)}%;aspect-ratio:${o.kind === 'pill' ? '3' : '1'};opacity:${o.opacity.toFixed(2)};--r:${o.rot.toFixed(0)}deg;--spin:${o.spin.toFixed(0)}deg;--from:var(--shape-${o.shape});--to:var(--shape-${o.to})`}
+        cover ? (
+            <Image
+                src={cover}
+                alt=""
+                widths={[400, 640, 960, 1280, 1920]}
+                sizes={large ? '(min-width: 1200px) 1152px, 100vw' : '(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw'}
+                priority={large}
+                class="absolute inset-0 size-full object-cover transition-[scale] duration-700 ease-spring-spatial md:group-hover/card:scale-105"
+                style={`object-position:${coverPosition}`}
             />
-        ))
+        ) : (
+            <>
+                {
+                    objects.map(o => (
+                        <span
+                            class:list={[
+                                'absolute block bg-current rotate-(--r) transition-[clip-path,rotate] duration-700 ease-spring-spatial md:group-hover/card:rotate-[calc(var(--r)+var(--spin))]',
+                                o.kind === 'ring' && 'bg-transparent ring-[3px] ring-current ring-inset rounded-full',
+                                o.kind === 'dot' && 'rounded-full',
+                                o.kind === 'pill' && 'rounded-full',
+                                o.kind === 'shape' && '[clip-path:var(--from)] md:group-hover/card:[clip-path:var(--to)]',
+                            ]}
+                            style={`left:${o.x.toFixed(1)}%;top:${o.y.toFixed(1)}%;width:${o.size.toFixed(1)}%;aspect-ratio:${o.kind === 'pill' ? '3' : '1'};opacity:${o.opacity.toFixed(2)};--r:${o.rot.toFixed(0)}deg;--spin:${o.spin.toFixed(0)}deg;--from:var(--shape-${o.shape});--to:var(--shape-${o.to})`}
+                        />
+                    ))
+                }
+                <span
+                    class:list={[
+                        'z-10 grid aspect-square place-items-center bg-current/12 shape-cookie transition-[clip-path,rotate,scale] duration-500 ease-spring-spatial md:group-hover/card:rotate-6 md:group-hover/card:scale-105 md:group-hover/card:shape-flower',
+                        large ? 'w-[24%] max-w-52' : 'w-[40%] max-w-36',
+                    ]}
+                >
+                    {logo ? (
+                        <Image
+                            src={logo}
+                            alt=""
+                            widths={[96, 192, 384]}
+                            sizes="(min-width: 768px) 120px, 25vw"
+                            class="size-[60%] object-contain transition-transform duration-500 ease-spring-spatial md:group-hover/card:-rotate-6"
+                        />
+                    ) : (
+                        <Icon
+                            name={`material-symbols:${icon}-rounded`}
+                            class="size-[46%] transition-transform duration-500 ease-spring-spatial md:group-hover/card:-rotate-6"
+                        />
+                    )}
+                </span>
+            </>
+        )
     }
-    <span
-        class:list={[
-            'z-10 grid aspect-square place-items-center bg-current/12 shape-cookie transition-[clip-path,rotate,scale] duration-500 ease-spring-spatial md:group-hover/card:rotate-6 md:group-hover/card:scale-105 md:group-hover/card:shape-flower',
-            large ? 'w-[24%] max-w-52' : 'w-[40%] max-w-36',
-        ]}
-    >
-        <Icon
-            name={`material-symbols:${icon}-rounded`}
-            class="size-[46%] transition-transform duration-500 ease-spring-spatial md:group-hover/card:-rotate-6"
-        />
-    </span>
 </div>
